@@ -4,6 +4,7 @@ import org.finos.springbot.workflow.actions.FormAction;
 import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
+
 import org.springframework.util.ErrorHandler;
 
 public class EditActionElementsConsumer extends AbstractTableActionConsumer {
@@ -16,7 +17,7 @@ public class EditActionElementsConsumer extends AbstractTableActionConsumer {
 
 	@Override
 	public void acceptFormAction(FormAction u) {
-		if (u.getAction().equals(EDIT)) {
+		if (EDIT.equals(u.getAction())) {
 			Object o = u.getData().get(WorkResponse.OBJECT_KEY);
 			rh.accept(new WorkResponse(u.getAddressable(), o, WorkMode.EDIT));
 		}

@@ -6,6 +6,7 @@ import org.finos.springbot.workflow.annotations.ChatResponseBody;
 import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.content.Message;
 import org.finos.springbot.workflow.response.MessageResponse;
+
 import org.springframework.stereotype.Controller;
 
 @Controller

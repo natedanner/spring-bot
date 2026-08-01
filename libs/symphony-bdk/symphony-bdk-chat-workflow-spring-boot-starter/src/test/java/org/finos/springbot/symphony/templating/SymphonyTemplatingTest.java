@@ -27,11 +27,12 @@ import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.templating.Mode;
 import org.finos.springbot.workflow.templating.WorkTemplater;
 import org.junit.jupiter.api.Assertions;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.StreamUtils;
 
-@SpringBootTest(classes = { 
+@SpringBootTest(classes = {
 		FreemarkerTypeConverterConfig.class,
 		SymphonyDataHandlerCofig.class,
 })
@@ -88,7 +89,7 @@ public class SymphonyTemplatingTest extends AbstractTemplatingTest {
 	    	// populate with at least one button
 	    	Map<String, Object> data = workResponse.getData();
 	    	ButtonList bl = (ButtonList) data.get(ButtonList.KEY);
-	    	if ((bl == null) || (bl.getContents().size() == 0)) {
+	    	if ((bl == null) || (bl.getContents().isEmpty())) {
 	    		data.put(ButtonList.KEY, new ButtonList(
 	    				Arrays.asList(new Button("test", Button.Type.ACTION, "Submit"))));
 	    	}

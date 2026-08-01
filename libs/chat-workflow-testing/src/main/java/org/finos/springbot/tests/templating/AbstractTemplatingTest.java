@@ -1,29 +1,13 @@
 package org.finos.springbot.tests.templating;
 
-import java.time.Instant;
-import java.time.LocalDate;
-import java.time.LocalDateTime;
-import java.time.LocalTime;
-import java.time.ZoneId;
-import java.time.ZonedDateTime;
+import java.time.*;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.finos.springbot.tests.work.BooleanWork;
-import org.finos.springbot.tests.work.ChatWork;
-import org.finos.springbot.tests.work.CollectionBeanWork;
+import org.finos.springbot.tests.work.*;
 import org.finos.springbot.tests.work.CollectionBeanWork.Inner;
-import org.finos.springbot.tests.work.CollectionSingleWork;
-import org.finos.springbot.tests.work.DisplayWork;
-import org.finos.springbot.tests.work.DropdownWork;
-import org.finos.springbot.tests.work.EnumWork;
 import org.finos.springbot.tests.work.EnumWork.TrafficLights;
-import org.finos.springbot.tests.work.IntegerWork;
-import org.finos.springbot.tests.work.NestedWork;
-import org.finos.springbot.tests.work.StringWork;
-import org.finos.springbot.tests.work.TimeWork;
-import org.finos.springbot.tests.work.UserWork;
 import org.finos.springbot.workflow.annotations.RequiresChatList;
 import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.content.Addressable;

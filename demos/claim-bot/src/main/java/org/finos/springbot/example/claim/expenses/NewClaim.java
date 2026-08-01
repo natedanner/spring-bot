@@ -1,8 +1,7 @@
 package org.finos.springbot.example.claim.expenses;
 
-import org.finos.springbot.workflow.annotations.Work;
-
 import jakarta.validation.constraints.Min;
+import org.finos.springbot.workflow.annotations.Work;
 
 @Work
 public class NewClaim {

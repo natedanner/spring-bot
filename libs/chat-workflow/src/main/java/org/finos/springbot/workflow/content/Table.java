@@ -30,11 +30,11 @@ public interface Table extends Content {
 		@Override
 		public String getText() {
 			return getColumnNames().stream()
-				.map(e -> e.getText())
+				.map(Content::getText)
 				.reduce("", (a, b) -> a + " " + b) + 
 				getData().stream()
-				.flatMap(e -> e.stream())
-				.map(e -> e.getText())
+				.flatMap(List::stream)
+				.map(Content::getText)
 				.reduce("", (a, b) -> a + " " + b);
 		}
 		
@@ -66,7 +66,7 @@ public interface Table extends Content {
 		}
 		
 		
-	};
+	}
 
 	@SuppressWarnings({ "unchecked", "rawtypes" })
 	public static Table of(List<? extends Content> headers, List<List<? extends Content>> data) {

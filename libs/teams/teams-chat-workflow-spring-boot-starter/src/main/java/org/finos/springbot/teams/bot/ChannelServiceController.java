@@ -8,19 +8,6 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.DeleteMapping;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.PutMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestHeader;
-import org.springframework.web.bind.annotation.RequestParam;
-
 import com.microsoft.bot.builder.ChannelServiceHandler;
 import com.microsoft.bot.connector.authentication.AuthenticationException;
 import com.microsoft.bot.schema.Activity;
@@ -32,16 +19,29 @@ import com.microsoft.bot.schema.ConversationsResult;
 import com.microsoft.bot.schema.PagedMembersResult;
 import com.microsoft.bot.schema.ResourceResponse;
 import com.microsoft.bot.schema.Transcript;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestHeader;
+import org.springframework.web.bind.annotation.RequestParam;
 
 /**
-* <p>
-* This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
-* As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
-* </p>
-* <p>
-* A super.class for a skill controller.
-* </p>
-*/
+ * <p>
+ * This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
+ * As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
+ * </p>
+ * <p>
+ * A super.class for a skill controller.
+ * </p>
+ */
 //Note: this class instanceof marked as abstract to prevent the ASP runtime from registering it as a controller.
 public abstract class ChannelServiceController {
 
@@ -50,7 +50,7 @@ public abstract class ChannelServiceController {
   * dependencies in the POM, and corresponding Log4j configuration in the
   * 'resources' folder.
   */
- private Logger logger = LoggerFactory.getLogger(BotController.class);
+ private final Logger logger = LoggerFactory.getLogger(BotController.class);
 
  private final ChannelServiceHandler handler;
 

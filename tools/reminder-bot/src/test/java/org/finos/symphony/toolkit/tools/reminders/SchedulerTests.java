@@ -5,11 +5,7 @@ import static org.mockito.Mockito.when;
 
 import java.time.LocalDateTime;
 import java.time.ZoneId;
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
 import org.finos.springbot.testing.content.TestRoom;
 import org.finos.springbot.tool.reminders.Reminder;
@@ -89,7 +85,6 @@ public class SchedulerTests {
 		rl.setTimeZone(ZoneId.of("Europe/London"));
 
 		rl.setReminders(reminders);
-		Optional<ReminderList> rrl = Optional.of(rl);
-		return rrl;
+		return Optional.of(rl);
 	}
 }

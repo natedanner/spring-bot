@@ -4,17 +4,16 @@ package org.finos.springbot.teams.handlers.retry;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 
+import com.microsoft.bot.connector.rest.ErrorResponseException;
+import okhttp3.ResponseBody;
 import org.apache.commons.lang3.StringUtils;
 import org.finos.springbot.teams.conversations.TeamsConversations;
 import org.finos.springbot.teams.handlers.ActivityHandler;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
-
-import com.microsoft.bot.connector.rest.ErrorResponseException;
-
-import okhttp3.ResponseBody;
 
 public abstract class AbstractRetryingActivityHandler implements ActivityHandler {
 
@@ -25,7 +24,7 @@ public abstract class AbstractRetryingActivityHandler implements ActivityHandler
 
 	protected TeamsConversations tc;
 	
-	public AbstractRetryingActivityHandler(TeamsConversations tc) {
+	protected AbstractRetryingActivityHandler(TeamsConversations tc) {
 		this.tc = tc;
 	}
 
@@ -34,7 +33,7 @@ public abstract class AbstractRetryingActivityHandler implements ActivityHandler
 				&& ((CompletionException) e).getCause() instanceof ErrorResponseException) {
 			ErrorResponseException ere = (ErrorResponseException) ((CompletionException) e).getCause();
 			retrofit2.Response<ResponseBody> response = ere.response();
-			return (response.code() == HttpStatus.TOO_MANY_REQUESTS.value());
+			return response.code() == HttpStatus.TOO_MANY_REQUESTS.value();
 		} else {
 			return false;
 		}

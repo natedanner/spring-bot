@@ -2,32 +2,24 @@ package org.finos.springbot.tool.rssbot.feed;
 
 import java.util.Optional;
 
+import com.rometools.rome.io.FeedException;
 import org.finos.springbot.symphony.content.SymphonyAddressable;
 import org.finos.springbot.symphony.history.SymphonyHistory;
 import org.finos.springbot.tool.rssbot.alerter.FeedListCache;
 import org.finos.springbot.tool.rssbot.alerter.TimedAlerter;
 import org.finos.springbot.tool.rssbot.load.FeedLoader;
 import org.finos.springbot.tool.rssbot.notify.Notifier;
-import org.finos.springbot.workflow.annotations.ChatButton;
-import org.finos.springbot.workflow.annotations.ChatRequest;
-import org.finos.springbot.workflow.annotations.ChatResponseBody;
-import org.finos.springbot.workflow.annotations.ChatVariable;
-import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.content.Addressable;
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.annotations.*;
+import org.finos.springbot.workflow.content.*;
 import org.finos.springbot.workflow.conversations.AllConversations;
 import org.finos.springbot.workflow.history.AllHistory;
 import org.finos.springbot.workflow.response.MessageResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
-
-import com.rometools.rome.io.FeedException;
 
 @Controller
 public class FeedController {
@@ -55,8 +47,7 @@ public class FeedController {
 	@ChatRequest(value="subscriptions", description = "Show RSS Feeds Published In This Room")
 	public FeedList getFeedList(SymphonyAddressable a) {
 		Optional<FeedList> fl = hist.getLastFromHistory(FeedList.class, a);
-		FeedList ob = fl.orElse(new FeedList());
-		return ob;
+		return fl.orElse(new FeedList());
 	}
 
 	@ChatRequest(description = "Subscribe to a feed. ", value="subscribe")

@@ -3,9 +3,8 @@ package org.finos.springbot.teams.response.templating;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.finos.springbot.workflow.response.templating.Markup;
-
 import com.microsoft.bot.schema.Entity;
+import org.finos.springbot.workflow.response.templating.Markup;
 
 public class MarkupAndEntities implements Markup {
 

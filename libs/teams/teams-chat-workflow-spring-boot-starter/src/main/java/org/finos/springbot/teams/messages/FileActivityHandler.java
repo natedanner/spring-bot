@@ -1,10 +1,6 @@
 package org.finos.springbot.teams.messages;
 
-import java.io.BufferedReader;
-import java.io.File;
-import java.io.FileInputStream;
-import java.io.InputStreamReader;
-import java.io.OutputStream;
+import java.io.*;
 import java.net.HttpURLConnection;
 import java.net.URL;
 import java.net.URLConnection;
@@ -12,15 +8,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.atomic.AtomicReference;
-
-import org.finos.springbot.teams.content.serialization.TeamsHTMLParser;
-import org.finos.springbot.teams.conversations.TeamsConversations;
-import org.finos.springbot.teams.state.TeamsStateStorage;
-import org.finos.springbot.workflow.actions.consumers.ActionConsumer;
-import org.finos.springbot.workflow.form.FormConverter;
-import org.finos.springbot.workflow.form.FormValidationProcessor;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 
 import com.microsoft.bot.builder.MessageFactory;
 import com.microsoft.bot.builder.TurnContext;
@@ -31,6 +18,14 @@ import com.microsoft.bot.schema.ResultPair;
 import com.microsoft.bot.schema.TextFormatTypes;
 import com.microsoft.bot.schema.teams.FileConsentCardResponse;
 import com.microsoft.bot.schema.teams.FileInfoCard;
+import org.finos.springbot.teams.content.serialization.TeamsHTMLParser;
+import org.finos.springbot.teams.conversations.TeamsConversations;
+import org.finos.springbot.teams.state.TeamsStateStorage;
+import org.finos.springbot.workflow.actions.consumers.ActionConsumer;
+import org.finos.springbot.workflow.form.FormConverter;
+import org.finos.springbot.workflow.form.FormValidationProcessor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 public class FileActivityHandler extends MessageActivityHandler {
 
@@ -50,8 +45,8 @@ public class FileActivityHandler extends MessageActivityHandler {
 		LOG.info("onTeamsFileConsentAccept called...");	
 		
 		return upload(fileConsentCardResponse)
-				.thenCompose(result -> !result.result() ? fileUploadFailed(turnContext, result.value())
-						: fileUploadCompleted(turnContext, fileConsentCardResponse));
+				.thenCompose(result -> result.result() ? fileUploadCompleted(turnContext, fileConsentCardResponse)
+						: fileUploadFailed(turnContext, result.value()));
 	}
 
 	@Override
@@ -102,8 +97,9 @@ public class FileActivityHandler extends MessageActivityHandler {
 					try {
 						BufferedReader in = new BufferedReader(new InputStreamReader(connection.getInputStream()));
 						String inputLine;
-						while ((inputLine = in.readLine()) != null)
+						while ((inputLine = in.readLine()) != null) {
 							LOG.info(inputLine);
+						}
 						in.close();
 					} catch (Exception e) {
 						LOG.error("Exception occured while reading steam.. ignore this error " + e);

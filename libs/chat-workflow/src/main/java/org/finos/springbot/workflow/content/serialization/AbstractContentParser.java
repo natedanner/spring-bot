@@ -5,16 +5,7 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.function.BiFunction;
 
-import org.finos.springbot.workflow.content.BlockQuote;
-import org.finos.springbot.workflow.content.CodeBlock;
-import org.finos.springbot.workflow.content.Content;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.OrderedContent;
-import org.finos.springbot.workflow.content.OrderedList;
-import org.finos.springbot.workflow.content.Paragraph;
-import org.finos.springbot.workflow.content.Table;
-import org.finos.springbot.workflow.content.UnorderedList;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.content.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -29,7 +20,7 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 
 	protected static final Logger LOG = LoggerFactory.getLogger(AbstractContentParser.class);
 
-	protected static abstract class Frame<X extends Content> {
+	protected abstract static class Frame<X extends Content> {
 
 		public abstract X getContents();
 
@@ -42,11 +33,11 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 		public abstract boolean hasContent();
 	}
 
-	protected static abstract class ContainerFrame<X extends Content> extends Frame<X> {
+	protected abstract static class ContainerFrame<X extends Content> extends Frame<X> {
 
 		String qName;
 
-		public ContainerFrame(String qName) {
+		protected ContainerFrame(String qName) {
 			this.qName = qName;
 		}
 
@@ -119,7 +110,7 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 
 		@Override
 		public boolean hasContent() {
-			return contents.size() > 0;
+			return !contents.isEmpty();
 		}
 
 	}
@@ -186,14 +177,14 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 
 		@Override
 		public boolean hasContent() {
-			return contents.size() > 0;
+			return !contents.isEmpty();
 		}
 
 	}
 
-	protected static abstract class TextFrame<X extends Content> extends ContainerFrame<X> {
+	protected abstract static class TextFrame<X extends Content> extends ContainerFrame<X> {
 
-		public TextFrame(String qName) {
+		protected TextFrame(String qName) {
 			super(qName);
 		}
 
@@ -208,9 +199,9 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 		}
 	}
 
-	protected static abstract class TextRunFrame<X extends Content> extends TextFrame<X> {
+	protected abstract static class TextRunFrame<X extends Content> extends TextFrame<X> {
 
-		public TextRunFrame(String qName) {
+		protected TextRunFrame(String qName) {
 			super(qName);
 		}
 
@@ -222,7 +213,7 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 		}
 
 		protected void consumeBuffer() {
-			Arrays.stream(buf.toString().split("\\s+")).filter(s -> s.length() > 0).map(s -> Word.of(s))
+			Arrays.stream(buf.toString().split("\\s+")).filter(s -> s.length() > 0).map(Word::of)
 					.forEach(w -> stuffSoFar.add(w));
 
 			buf.setLength(0);
@@ -230,7 +221,7 @@ public abstract class AbstractContentParser<T, U> implements BiFunction<T, U, Co
 
 		@Override
 		public boolean hasContent() {
-			return stuffSoFar.size() > 0;
+			return !stuffSoFar.isEmpty();
 		}
 	}
 

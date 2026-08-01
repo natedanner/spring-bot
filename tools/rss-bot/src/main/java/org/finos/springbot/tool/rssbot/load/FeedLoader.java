@@ -5,21 +5,20 @@ import java.net.MalformedURLException;
 import java.util.Collections;
 import java.util.List;
 
-import org.finos.springbot.tool.rssbot.ProxyProperties;
-import org.finos.springbot.tool.rssbot.feed.Feed;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.util.StringUtils;
-
 import com.rometools.rome.feed.synd.SyndFeed;
 import com.rometools.rome.io.FeedException;
 import com.rometools.rome.io.SyndFeedInput;
 import com.rometools.rome.io.XmlReader;
-
 import jakarta.ws.rs.client.WebTarget;
 import jakarta.ws.rs.core.Response;
 import jakarta.ws.rs.core.Response.Status;
 import jakarta.ws.rs.core.Response.Status.Family;
+import org.finos.springbot.tool.rssbot.ProxyProperties;
+import org.finos.springbot.tool.rssbot.feed.Feed;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.util.StringUtils;
 
 public class FeedLoader {
 	
@@ -28,7 +27,7 @@ public class FeedLoader {
 	List<ProxyProperties> pp;
 	
 	public FeedLoader(List<ProxyProperties> proxy) {
-		if ((proxy == null) ||  (proxy.size() == 0)) {
+		if ((proxy == null) ||  (proxy.isEmpty())) {
 			ProxyProperties noProxy = new ProxyProperties();
 			noProxy.setHost(ProxyProperties.NO_PROXY);
 			this.pp = Collections.singletonList(noProxy);
@@ -42,8 +41,7 @@ public class FeedLoader {
 	public SyndFeed createSyndFeed(Feed f) throws Exception {
 		SyndFeedInput input = new SyndFeedInput();
 		input.setAllowDoctypes(true);
-		SyndFeed feed = input.build(new XmlReader(downloadContent(f.getUrl(), f.getProxy())));
-		return feed;
+		return input.build(new XmlReader(downloadContent(f.getUrl(), f.getProxy())));
 	}
 	
 	public Feed createFeed(String url, String name) throws FeedException {

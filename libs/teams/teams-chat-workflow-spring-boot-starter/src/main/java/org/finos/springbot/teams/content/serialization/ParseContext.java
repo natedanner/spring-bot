@@ -2,9 +2,8 @@ package org.finos.springbot.teams.content.serialization;
 
 import java.util.List;
 
-import org.finos.springbot.teams.content.TeamsAddressable;
-
 import com.microsoft.bot.schema.Entity;
+import org.finos.springbot.teams.content.TeamsAddressable;
 
 public class ParseContext {
 

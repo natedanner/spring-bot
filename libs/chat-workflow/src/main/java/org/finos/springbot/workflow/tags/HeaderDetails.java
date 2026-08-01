@@ -4,10 +4,9 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-import org.finos.springbot.workflow.annotations.Work;
-
 import com.fasterxml.jackson.databind.annotation.JsonDeserialize;
 import com.fasterxml.jackson.databind.util.StdConverter;
+import org.finos.springbot.workflow.annotations.Work;
 
 /**
  * Used for formatting the header of the bot's messages.
@@ -15,10 +14,10 @@ import com.fasterxml.jackson.databind.util.StdConverter;
  * @author moffrob
  *
  */
-@Work(jsonTypeName = { 
-		"org.finos.springbot.workflow.tags.headerDetails", 
-		"org.finos.symphony.toolkit.workflow.form.headerDetails" },
-	index = false)
+@Work(jsonTypeName = {
+		"org.finos.springbot.workflow.tags.headerDetails",
+		"org.finos.symphony.toolkit.workflow.form.headerDetails"},
+		index = false)
 public class HeaderDetails {
 	
 	public static class LegacyHeaderDeserialize extends StdConverter<Object, String> {
@@ -42,7 +41,7 @@ public class HeaderDetails {
 	private String description;
 	
 	@JsonDeserialize(contentConverter =  LegacyHeaderDeserialize.class)
-	private List<String> tags = new ArrayList<String>();
+	private List<String> tags = new ArrayList<>();
 	
 	public HeaderDetails() {
 		super();

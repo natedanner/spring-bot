@@ -3,11 +3,7 @@ package org.finos.springbot.teams.history;
 import static org.finos.springbot.teams.state.TeamsStateStorage.ADDRESSABLE_KEY;
 
 import java.time.Instant;
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.messages.MessageActivityHandler;
@@ -79,7 +75,7 @@ public class StateStorageBasedTeamsHistory implements TeamsHistory {
 	@SuppressWarnings("unchecked")
 	public static <X> List<X> findObjectsFromItems(Class<X> type, Iterable<Map<String, Object>> data) {
 		Iterator<Map<String, Object>> it = data.iterator();
-		List<X> out = new ArrayList<X>();
+		List<X> out = new ArrayList<>();
 		while (it.hasNext()) {
 			Map<String, Object> map = it.next();
 			for (Object val : map.values()) {
@@ -97,7 +93,7 @@ public class StateStorageBasedTeamsHistory implements TeamsHistory {
 		tags.add(new Filter(expectedTag));
 		tags.add(new Filter(ADDRESSABLE_KEY, directory, "="));
 		if (sinceTimestamp != null) {
-			tags.add(new Filter(TIMESTAMP_KEY, ""+sinceTimestamp.toEpochMilli() , ">="));
+			tags.add(new Filter(TIMESTAMP_KEY, String.valueOf(sinceTimestamp.toEpochMilli()) , ">="));
 		}
 		return findObjectsFromItems(type, tss.retrieve(tags, false));
 	}

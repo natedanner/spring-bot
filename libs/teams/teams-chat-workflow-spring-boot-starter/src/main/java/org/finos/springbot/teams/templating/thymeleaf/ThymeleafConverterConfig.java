@@ -5,16 +5,8 @@ import java.util.List;
 import org.finos.springbot.teams.TeamsWorkflowConfig;
 import org.finos.springbot.workflow.content.Chat;
 import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.templating.BeanConverter;
-import org.finos.springbot.workflow.templating.BooleanConverter;
-import org.finos.springbot.workflow.templating.ChatConverter;
-import org.finos.springbot.workflow.templating.DropdownAnnotationConverter;
-import org.finos.springbot.workflow.templating.EnumConverter;
-import org.finos.springbot.workflow.templating.TableConverter;
-import org.finos.springbot.workflow.templating.TextFieldConverter;
-import org.finos.springbot.workflow.templating.TimeConverter;
-import org.finos.springbot.workflow.templating.TypeConverter;
-import org.finos.springbot.workflow.templating.UserConverter;
+import org.finos.springbot.workflow.templating.*;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -57,7 +49,7 @@ public class ThymeleafConverterConfig {
 	@Bean
 	@Qualifier("thymeleaf")
 	protected TimeConverter<String> tlTimeConverter(ThymeleafRendering r) {
-		return new TimeConverter<String>(r);
+		return new TimeConverter<>(r);
 	}
 	
 	@Bean

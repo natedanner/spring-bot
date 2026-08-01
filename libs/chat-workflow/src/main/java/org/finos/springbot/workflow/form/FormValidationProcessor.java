@@ -8,6 +8,7 @@ import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
+
 import org.springframework.validation.Errors;
 import org.springframework.validation.FieldError;
 import org.springframework.validation.Validator;
@@ -20,8 +21,8 @@ import org.springframework.validation.Validator;
  */
 public class FormValidationProcessor {
 
-	private Validator v;
-	private ResponseHandlers rh;
+	private final Validator v;
+	private final ResponseHandlers rh;
 	
 	public FormValidationProcessor(Validator v, ResponseHandlers rh) {
 		super();
@@ -53,7 +54,7 @@ public class FormValidationProcessor {
 
 	public static ErrorMap convertErrorsToMap(Errors e) {
 		return e == null ? new ErrorMap() : new ErrorMap(e.getAllErrors().stream()
-			.map(err -> (FieldError) err)
+			.map(FieldError.class::cast)
 			.collect(Collectors.toMap(fe -> fe.getField(), fe -> ""+fe.getDefaultMessage())));
 	}
 

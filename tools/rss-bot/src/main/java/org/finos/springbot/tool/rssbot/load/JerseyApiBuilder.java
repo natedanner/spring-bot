@@ -2,19 +2,17 @@ package org.finos.springbot.tool.rssbot.load;
 
 import java.security.KeyManagementException;
 import java.security.NoSuchAlgorithmException;
-
 import javax.net.ssl.KeyManager;
 import javax.net.ssl.SSLContext;
 
+import jakarta.ws.rs.client.Client;
+import jakarta.ws.rs.client.WebTarget;
+import jakarta.ws.rs.core.Response;
 import org.glassfish.jersey.apache.connector.ApacheConnectorProvider;
 import org.glassfish.jersey.client.ClientConfig;
 import org.glassfish.jersey.client.ClientProperties;
 import org.glassfish.jersey.client.JerseyClientBuilder;
 import org.glassfish.jersey.media.multipart.MultiPartFeature;
-
-import jakarta.ws.rs.client.Client;
-import jakarta.ws.rs.client.WebTarget;
-import jakarta.ws.rs.core.Response;
 
 /**
  * Provides a basic Jersey client creation wrapper which includes:
@@ -53,8 +51,7 @@ public class JerseyApiBuilder extends AbstractApiBuilder {
 		    jcb = jcb.withConfig(createConfig());
 			registerFeatures(jcb);
 			Client client = jcb.build();
-			WebTarget webTarget = client.target(url);
-			return webTarget;
+			return client.target(url);
 		} catch (Exception e) {
 			throw new UnsupportedOperationException("Couldn't create jersey client", e);
 		}

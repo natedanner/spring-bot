@@ -1,5 +1,8 @@
 package org.finos.springbot.teams.handlers.retry;
 
+import static org.mockito.Mockito.mock;
+
+import com.microsoft.bot.schema.Activity;
 import org.finos.springbot.teams.content.TeamsChannel;
 import org.finos.springbot.teams.conversations.TeamsConversations;
 import org.finos.springbot.teams.handlers.SimpleActivityHandler;
@@ -10,11 +13,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import org.springframework.boot.test.context.SpringBootTest;
-
-import com.microsoft.bot.schema.Activity;
-
-import static org.mockito.Mockito.mock;
 
 @SpringBootTest(classes = {
 		DataHandlerConfig.class,

@@ -8,11 +8,12 @@ import org.finos.springbot.tests.content.AbstractContentTest;
 import org.finos.springbot.workflow.content.Message;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.StreamUtils;
 
-@SpringBootTest(classes = { SymphonyContentConfig.class, })
+@SpringBootTest(classes = {SymphonyContentConfig.class, })
 public class SymphonyContentTest extends AbstractContentTest {
 
 	@Autowired

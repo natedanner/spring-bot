@@ -10,6 +10,7 @@ import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
 import org.finos.springbot.workflow.response.Response;
 import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
+
 import org.springframework.core.Ordered;
 import org.springframework.util.StringUtils;
 
@@ -55,11 +56,7 @@ public class WorkResponseConverter extends AbstractResponseConverter {
 		
 		Class<?> c = in.getClass();
 		Work work = c.getAnnotation(Work.class);
-		if (work != null) {
-			return true;
-		}
-		
-		return false;
+		return work != null;
 	}
 
 	@Override

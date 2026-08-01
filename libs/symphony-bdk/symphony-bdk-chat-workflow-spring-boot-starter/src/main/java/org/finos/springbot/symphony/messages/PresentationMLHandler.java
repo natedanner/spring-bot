@@ -2,7 +2,6 @@ package org.finos.springbot.symphony.messages;
 
 import java.util.List;
 
-import com.symphony.bdk.gen.api.model.StreamType;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.symphony.content.serialization.MessageMLParser;
 import org.finos.springbot.symphony.conversations.SymphonyConversations;
@@ -15,10 +14,11 @@ import org.finos.springbot.workflow.content.User;
 import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.ApplicationListener;
 
+import com.symphony.bdk.gen.api.model.StreamType;
 import com.symphony.bdk.gen.api.model.V4MessageSent;
 import com.symphony.bdk.spring.events.RealTimeEvent;
+import org.springframework.context.ApplicationListener;
 
 public class PresentationMLHandler implements ApplicationListener<RealTimeEvent<V4MessageSent>> {
 	

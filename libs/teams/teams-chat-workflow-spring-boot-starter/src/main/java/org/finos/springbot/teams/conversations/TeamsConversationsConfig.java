@@ -2,15 +2,6 @@ package org.finos.springbot.teams.conversations;
 
 import java.util.Properties;
 
-import org.finos.springbot.teams.bot.BotDependencyConfiguration;
-import org.finos.springbot.teams.state.TeamsStateStorage;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Primary;
-
 import com.microsoft.bot.builder.BotFrameworkAdapter;
 import com.microsoft.bot.connector.authentication.AuthenticationConfiguration;
 import com.microsoft.bot.connector.authentication.CertificateAppCredentials;
@@ -21,6 +12,15 @@ import com.microsoft.bot.integration.AdapterWithErrorHandler;
 import com.microsoft.bot.integration.BotFrameworkHttpAdapter;
 import com.microsoft.bot.integration.Configuration;
 import com.microsoft.bot.schema.ChannelAccount;
+import org.finos.springbot.teams.bot.BotDependencyConfiguration;
+import org.finos.springbot.teams.state.TeamsStateStorage;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Primary;
 
 public class TeamsConversationsConfig extends BotDependencyConfiguration {
 
@@ -31,10 +31,9 @@ public class TeamsConversationsConfig extends BotDependencyConfiguration {
 		String clientId = conf
 				.getProperty(com.microsoft.bot.connector.authentication.MicrosoftAppCredentials.MICROSOFTAPPID);
 
-		SpringBotAppCredentials out = new SpringBotMicrosoftAppCredentials(tennantId,
+		return new SpringBotMicrosoftAppCredentials(tennantId,
 				clientId, conf.getProperty("MicrosoftAppIdPemCertificate"),
 				conf.getProperty("MicrosoftAppIdPemCertificatePassword"));
-		return out;
 	}
 	
 	@Primary
@@ -60,13 +59,11 @@ public class TeamsConversationsConfig extends BotDependencyConfiguration {
 		String clientId = conf.getProperty("MicrosoftAppId");
 		withCredentials.setAppId(clientId);
 
-		BotFrameworkAdapter adapter = new BotFrameworkAdapter(withCredentials,
+		return new BotFrameworkAdapter(withCredentials,
 		        withAuthConfig,
 		        withChannelProvider,
 		        null,
 		        null);
-		
-	    return adapter;
 	}
 	
 	
@@ -105,8 +102,7 @@ public class TeamsConversationsConfig extends BotDependencyConfiguration {
 	@Bean
 	@ConditionalOnMissingBean
 	public BotFrameworkHttpAdapter getBotFrameworkHttpAdaptor() {
-		AdapterWithErrorHandler out = new AdapterWithErrorHandler(getConfiguration());
-		return out;
+		return new AdapterWithErrorHandler(getConfiguration());
 	}
 
 	@Autowired

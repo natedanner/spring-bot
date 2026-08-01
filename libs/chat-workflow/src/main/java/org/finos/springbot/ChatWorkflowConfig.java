@@ -12,25 +12,14 @@ import org.finos.springbot.workflow.data.DataHandlerConfig;
 import org.finos.springbot.workflow.form.FormValidationProcessor;
 import org.finos.springbot.workflow.help.HelpController;
 import org.finos.springbot.workflow.history.AllHistory;
-import org.finos.springbot.workflow.java.converters.CollectionResponseConverter;
-import org.finos.springbot.workflow.java.converters.ContentResponseConverter;
-import org.finos.springbot.workflow.java.converters.ResponseConverter;
-import org.finos.springbot.workflow.java.converters.ResponseConverters;
-import org.finos.springbot.workflow.java.converters.WorkResponseConverter;
-import org.finos.springbot.workflow.java.mapping.ChatButtonChatHandlerMapping;
-import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
-import org.finos.springbot.workflow.java.mapping.ChatHandlerMapping;
-import org.finos.springbot.workflow.java.mapping.ChatHandlerMappingActionConsumer;
-import org.finos.springbot.workflow.java.mapping.ChatRequestChatHandlerMapping;
+import org.finos.springbot.workflow.java.converters.*;
+import org.finos.springbot.workflow.java.mapping.*;
 import org.finos.springbot.workflow.java.resolvers.ResolverConfig;
 import org.finos.springbot.workflow.java.resolvers.WorkflowResolversFactory;
 import org.finos.springbot.workflow.response.Response;
-import org.finos.springbot.workflow.response.handlers.ButtonsResponseHandler;
-import org.finos.springbot.workflow.response.handlers.ChatListResponseHandler;
-import org.finos.springbot.workflow.response.handlers.ResponseHandler;
-import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
-import org.finos.springbot.workflow.response.handlers.UserListResponseHandler;
+import org.finos.springbot.workflow.response.handlers.*;
 import org.finos.springbot.workflow.tags.HeaderTagResponseHandler;
+
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -41,8 +30,8 @@ import org.springframework.util.ErrorHandler;
 import org.springframework.validation.Validator;
 
 @Configuration
-@Import(value =  { 
-		ResolverConfig.class, 
+@Import(value = {
+		ResolverConfig.class,
 		FormEditConfig.class,
 		DataHandlerConfig.class,
 		MeterRegistryConfig.class})

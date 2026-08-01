@@ -6,6 +6,12 @@ import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 
+import com.microsoft.bot.builder.BotFrameworkAdapter;
+import com.microsoft.bot.builder.TurnContext;
+import com.microsoft.bot.builder.teams.TeamsActivityHandler;
+import com.microsoft.bot.connector.teams.TeamsConnectorClient;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.Attachment;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.content.TeamsUser;
@@ -24,14 +30,8 @@ import org.finos.springbot.workflow.form.FormConverter;
 import org.finos.springbot.workflow.form.FormValidationProcessor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.MediaType;
 
-import com.microsoft.bot.builder.BotFrameworkAdapter;
-import com.microsoft.bot.builder.TurnContext;
-import com.microsoft.bot.builder.teams.TeamsActivityHandler;
-import com.microsoft.bot.connector.teams.TeamsConnectorClient;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.Attachment;
+import org.springframework.http.MediaType;
 
 public class MessageActivityHandler extends TeamsActivityHandler {
 	
@@ -80,7 +80,7 @@ public class MessageActivityHandler extends TeamsActivityHandler {
 			     
 			     
 				CurrentTurnContext.CURRENT_CONTEXT.set(turnContext);
-				Action action = (a.getValue() != null) ? processForm(turnContext, a) : processMessage(turnContext, a);
+				Action action = a.getValue() != null ? processForm(turnContext, a) : processMessage(turnContext, a);
 			
 				if (action != null) {
 					Action.CURRENT_ACTION.set(action);
@@ -110,9 +110,7 @@ public class MessageActivityHandler extends TeamsActivityHandler {
 		TeamsUser u = teamsConversations.getUser(a.getFrom());
 		TeamsAddressable from = takeUser(rr) ? u : rr;
 		Map<String, Object> data = retrieveData(messageId, from);
-		return validationProcessor.validationCheck(action, from, form, () -> {
-			return new FormAction(from, u, form, action, data);
-		});
+		return validationProcessor.validationCheck(action, from, form, () -> new FormAction(from, u, form, action, data));
 	}
 
 	private boolean takeUser(TeamsAddressable rr) {
@@ -130,9 +128,7 @@ public class MessageActivityHandler extends TeamsActivityHandler {
 		Message message = createMessageFromActivity(a, rr);
 		
 		rr = takeUser(rr) ? u : rr;
-		SimpleMessageAction sma = new SimpleMessageAction(rr, u, message, data);
-		
-		return sma;
+		return new SimpleMessageAction(rr, u, message, data);
 	}
 
 	private Message createMessageFromActivity(Activity a, TeamsAddressable within) {

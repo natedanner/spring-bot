@@ -22,6 +22,7 @@ import java.util.StringJoiner;
 
 import org.apache.commons.logging.Log;
 import org.apache.commons.logging.LogFactory;
+
 import org.springframework.core.BridgeMethodResolver;
 import org.springframework.core.MethodParameter;
 import org.springframework.core.annotation.AnnotatedElementUtils;
@@ -184,12 +185,12 @@ public class ChatHandlerMethod {
 			return false;
 		}
 		ChatHandlerMethod otherMethod = (ChatHandlerMethod) other;
-		return (this.bean.equals(otherMethod.bean) && this.method.equals(otherMethod.method));
+		return this.bean.equals(otherMethod.bean) && this.method.equals(otherMethod.method);
 	}
 
 	@Override
 	public int hashCode() {
-		return (this.bean.hashCode() * 31 + this.method.hashCode());
+		return this.bean.hashCode() * 31 + this.method.hashCode();
 	}
 
 	@Override

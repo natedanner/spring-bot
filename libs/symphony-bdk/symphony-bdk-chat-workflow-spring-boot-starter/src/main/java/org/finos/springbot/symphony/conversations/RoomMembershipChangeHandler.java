@@ -8,12 +8,12 @@ import org.finos.springbot.symphony.content.SymphonyUser;
 import org.finos.springbot.workflow.actions.Action;
 import org.finos.springbot.workflow.actions.MemberAction;
 import org.finos.springbot.workflow.actions.consumers.ActionConsumer;
-import org.springframework.context.event.EventListener;
 
 import com.symphony.bdk.gen.api.model.V4RoomCreated;
 import com.symphony.bdk.gen.api.model.V4UserJoinedRoom;
 import com.symphony.bdk.gen.api.model.V4UserLeftRoom;
 import com.symphony.bdk.spring.events.RealTimeEvent;
+import org.springframework.context.event.EventListener;
 
 public class RoomMembershipChangeHandler {
 

@@ -3,6 +3,7 @@ package org.finos.springbot.workflow.actions.consumers;
 import java.util.List;
 
 import org.finos.springbot.workflow.actions.Action;
+
 import org.springframework.util.ErrorHandler;
 
 /**
@@ -17,7 +18,7 @@ public abstract class AbstractAddressedActionConsumer extends AbstractActionCons
 	
 	List<AddressingChecker> ac;
 
-	public AbstractAddressedActionConsumer(ErrorHandler errorHandler, List<AddressingChecker> ac) {
+	protected AbstractAddressedActionConsumer(ErrorHandler errorHandler, List<AddressingChecker> ac) {
 		super(errorHandler);
 		this.ac = ac;
 	}

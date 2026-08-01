@@ -1,17 +1,12 @@
 package org.finos.springbot.symphony.content.serialization;
 
 import java.io.StringReader;
-
 import javax.xml.parsers.SAXParser;
 import javax.xml.parsers.SAXParserFactory;
 
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.symphony.SymphonyException;
-import org.finos.springbot.symphony.content.CashTag;
-import org.finos.springbot.symphony.content.HashTag;
-import org.finos.springbot.symphony.content.RoomName;
-import org.finos.springbot.symphony.content.SymphonyRoom;
-import org.finos.springbot.symphony.content.SymphonyUser;
+import org.finos.springbot.symphony.content.*;
 import org.finos.springbot.symphony.messages.PresentationMLHandler;
 import org.finos.springbot.workflow.content.Content;
 import org.finos.springbot.workflow.content.Message;
@@ -64,7 +59,7 @@ public class MessageMLParser extends AbstractContentParser<String, EntityJson>{
 
 		protected String bufferWithoutPrefix() {
 			String out = buf.toString();
-			if (out.startsWith(""+contents.getTagType().getPrefix())) {
+			if (out.startsWith(String.valueOf(contents.getTagType().getPrefix()))) {
 				return out.substring(1);
 			} else {
 				return out;
@@ -94,7 +89,7 @@ public class MessageMLParser extends AbstractContentParser<String, EntityJson>{
 	}
 
 	public Message apply(String message, EntityJson jsonObjects) {
-		message = (!message.contains("<messageML>")) ? "<messageML>" + message + "</messageML>" : message;
+		message = !message.contains("<messageML>") ? "<messageML>" + message + "</messageML>" : message;
 		
 
 		Content [] out = { null };
@@ -105,7 +100,7 @@ public class MessageMLParser extends AbstractContentParser<String, EntityJson>{
 			SAXParser saxParser = factory.newSAXParser();
 			saxParser.parse(new InputSource(new StringReader(message)), new DefaultHandler2() {
 
-				Frame<?> top = null;
+				Frame<?> top;
 
 				@Override
 				public void startElement(String uri, String localName, String qName, Attributes attributes)

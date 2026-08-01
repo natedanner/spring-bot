@@ -8,6 +8,7 @@ import org.finos.springbot.symphony.content.HashTag;
 import org.finos.springbot.symphony.content.SymphonyUser;
 import org.finos.springbot.workflow.content.Tag;
 import org.finos.springbot.workflow.tags.TagSupport;
+
 import org.springframework.util.StringUtils;
 
 public class SymphonyTagSupport extends TagSupport {

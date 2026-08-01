@@ -8,6 +8,16 @@ import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.CompletionException;
 import java.util.function.BiFunction;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.microsoft.bot.connector.rest.ErrorResponseException;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.Attachment;
+import com.microsoft.bot.schema.Entity;
+import com.microsoft.bot.schema.ResourceResponse;
+import com.microsoft.bot.schema.TextFormatTypes;
 import org.finos.springbot.teams.TeamsException;
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.conversations.TeamsErrorResourceResponse;
@@ -31,21 +41,11 @@ import org.finos.springbot.workflow.response.handlers.ResponseHandler;
 import org.finos.springbot.workflow.tags.HeaderDetails;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;
 import org.springframework.util.ErrorHandler;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.microsoft.bot.connector.rest.ErrorResponseException;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.Attachment;
-import com.microsoft.bot.schema.Entity;
-import com.microsoft.bot.schema.ResourceResponse;
-import com.microsoft.bot.schema.TextFormatTypes;
 
 public class TeamsResponseHandler implements ResponseHandler<ResourceResponse>, ApplicationContextAware {
 	
@@ -84,7 +84,7 @@ public class TeamsResponseHandler implements ResponseHandler<ResourceResponse>, 
 		}
 	}	
 	
-	enum TemplateType { ADAPTIVE_CARD, THYMELEAF, BOTH };
+	enum TemplateType { ADAPTIVE_CARD, THYMELEAF, BOTH }
 
 	@Override
 	public ResourceResponse apply(Response t) {
@@ -182,8 +182,7 @@ public class TeamsResponseHandler implements ResponseHandler<ResourceResponse>, 
 			} catch (Throwable e1) {
 				if (e instanceof CompletionException
 						&& ((CompletionException) e1).getCause() instanceof ErrorResponseException) {
-					ErrorResponseException ere = (ErrorResponseException) ((CompletionException) e1).getCause();
-					throw ere;
+					throw (ErrorResponseException) ((CompletionException) e1).getCause();
 				}
 				throw new RuntimeException("Passing on exception", e1);
 			}
@@ -242,14 +241,14 @@ public class TeamsResponseHandler implements ResponseHandler<ResourceResponse>, 
 	}
 	
 	public static Map<String, String> createStorageTags(Map<String, Object> data, TeamsAddressable address) {
-		Map<String, String> out = new HashMap<String, String>();
+		Map<String, String> out = new HashMap<>();
 		HeaderDetails h = (HeaderDetails) data.get(HeaderDetails.KEY);
 		if (h != null) {
 			h.getTags().forEach(t -> out.put(t, TeamsStateStorage.PRESENT));
 		}
 		
 		out.put(TeamsStateStorage.ADDRESSABLE_KEY, address.getKey());
-		out.put(TeamsHistory.TIMESTAMP_KEY, ""+System.currentTimeMillis());
+		out.put(TeamsHistory.TIMESTAMP_KEY, String.valueOf(System.currentTimeMillis()));
 		return out;
 	}
 	

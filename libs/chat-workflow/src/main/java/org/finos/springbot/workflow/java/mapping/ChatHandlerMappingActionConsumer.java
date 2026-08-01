@@ -8,13 +8,14 @@ import org.finos.springbot.workflow.actions.consumers.ActionConsumer;
 import org.finos.springbot.workflow.actions.consumers.AddressingChecker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.util.ErrorHandler;
 
 public class ChatHandlerMappingActionConsumer extends AbstractAddressedActionConsumer implements ActionConsumer {
 
 	private static final Logger LOG = LoggerFactory.getLogger(ChatHandlerMappingActionConsumer.class);
 
-	private List<ChatHandlerMapping<?>> handlerMapping;
+	private final List<ChatHandlerMapping<?>> handlerMapping;
 
 	public ChatHandlerMappingActionConsumer(List<ChatHandlerMapping<?>> handlerMapping, ErrorHandler eh, List<AddressingChecker> ac) {
 		super(eh, ac);

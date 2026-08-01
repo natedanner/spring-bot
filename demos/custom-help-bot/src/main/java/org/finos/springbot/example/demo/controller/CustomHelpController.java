@@ -1,5 +1,9 @@
 package org.finos.springbot.example.demo.controller;
 
+import java.util.Arrays;
+import java.util.Optional;
+import java.util.stream.Collectors;
+
 import org.finos.springbot.workflow.annotations.ChatRequest;
 import org.finos.springbot.workflow.annotations.ChatResponseBody;
 import org.finos.springbot.workflow.content.Addressable;
@@ -7,11 +11,8 @@ import org.finos.springbot.workflow.content.User;
 import org.finos.springbot.workflow.help.CommandDescription;
 import org.finos.springbot.workflow.help.HelpController;
 import org.finos.springbot.workflow.help.HelpPage;
-import org.springframework.stereotype.Controller;
 
-import java.util.Arrays;
-import java.util.Optional;
-import java.util.stream.Collectors;
+import org.springframework.stereotype.Controller;
 
 /*
  * Example of overriding framework functionality

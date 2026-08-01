@@ -4,6 +4,7 @@ import java.util.Optional;
 
 import org.finos.springbot.workflow.annotations.ChatVariable;
 import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
+
 import org.springframework.core.MethodParameter;
 
 public class ChatVariableWorkflowResolverFactory implements WorkflowResolverFactory {

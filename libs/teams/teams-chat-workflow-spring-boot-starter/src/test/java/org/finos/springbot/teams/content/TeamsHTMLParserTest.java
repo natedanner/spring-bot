@@ -4,6 +4,8 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.microsoft.bot.schema.Entity;
 import org.finos.springbot.teams.content.serialization.ParseContext;
 import org.finos.springbot.teams.content.serialization.TeamsHTMLParser;
 import org.finos.springbot.teams.conversations.TeamsConversations;
@@ -17,11 +19,9 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.microsoft.bot.schema.Entity;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 @SpringBootTest(classes = {
@@ -107,7 +107,7 @@ public class TeamsHTMLParserTest {
 
 	protected List<Entity> parseEntities(String[] someEntities) {
 		ObjectMapper om = new ObjectMapper();
-		List<Entity> entities = Arrays.stream(someEntities)
+		return Arrays.stream(someEntities)
 			.map(s -> {
 				try {
 					return om.readValue(s, Entity.class);
@@ -116,7 +116,6 @@ public class TeamsHTMLParserTest {
 				}
 			})
 			.collect(Collectors.toList());
-		return entities;
 	}
 	
 	@Test

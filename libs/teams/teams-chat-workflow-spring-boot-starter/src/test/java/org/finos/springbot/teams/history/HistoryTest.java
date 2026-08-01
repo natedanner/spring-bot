@@ -2,13 +2,7 @@ package org.finos.springbot.teams.history;
 
 import java.time.Instant;
 import java.time.temporal.ChronoUnit;
-import java.util.ArrayList;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Random;
-import java.util.Set;
+import java.util.*;
 
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.teams.content.TeamsAddressable;
@@ -25,10 +19,11 @@ import org.finos.springbot.workflow.tags.TagSupport;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes = { 
+@SpringBootTest(classes = {
 		DataHandlerConfig.class, 
 	})
 public class HistoryTest {
@@ -56,13 +51,13 @@ public class HistoryTest {
 		EntityJson val = new EntityJson();
 		val.put("someUser", in);
 		val.put("someChannel", a);
-		val.put(StorageIDResponseHandler.STORAGE_ID_KEY, ""+new Random().nextFloat());
+		val.put(StorageIDResponseHandler.STORAGE_ID_KEY, String.valueOf(new Random().nextFloat()));
 		
-		Set<String> tags = new HashSet<String>();
+		Set<String> tags = new HashSet<>();
 		tags.addAll(TagSupport.classTags(a));
 		tags.addAll(TagSupport.classTags(in));
 		HeaderDetails hd = new HeaderDetails();
-		hd.setTags(new ArrayList<String>(tags));
+		hd.setTags(new ArrayList<>(tags));
 		val.put(HeaderDetails.KEY, hd);
 		
 		TeamsResponseHandler.performStorage(a, val, teamsState);

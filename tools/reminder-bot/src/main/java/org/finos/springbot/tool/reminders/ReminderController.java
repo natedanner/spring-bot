@@ -7,21 +7,12 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.stream.Collectors;
 
-import org.finos.springbot.workflow.annotations.ChatButton;
-import org.finos.springbot.workflow.annotations.ChatRequest;
-import org.finos.springbot.workflow.annotations.ChatResponseBody;
-import org.finos.springbot.workflow.annotations.ChatVariable;
-import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.content.Addressable;
-import org.finos.springbot.workflow.content.Content;
-import org.finos.springbot.workflow.content.Paragraph;
-import org.finos.springbot.workflow.content.Table;
-import org.finos.springbot.workflow.content.UnorderedList;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.annotations.*;
+import org.finos.springbot.workflow.content.*;
 import org.finos.springbot.workflow.history.AllHistory;
 import org.finos.springbot.workflow.response.MessageResponse;
 import org.finos.springbot.workflow.response.Response;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 
@@ -70,9 +61,8 @@ public class ReminderController {
 	}
 
 	public Map<String, String> timezones() {
-		Map<String, String> zoneMap = ZoneId.getAvailableZoneIds().stream().sorted()
+		return ZoneId.getAvailableZoneIds().stream().sorted()
 				.collect(Collectors.toMap(k -> k, k -> k));
-		return zoneMap;
 	}
 
 	@ChatRequest(value = "timezones", description = "List Time Zones")

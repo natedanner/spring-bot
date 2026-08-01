@@ -5,7 +5,7 @@ import org.finos.springbot.workflow.annotations.Work;
 @Work(index = false)
 public class Button implements Comparable<Button> {
 	
-	public enum Type { ACTION, RESET };
+	public enum Type { ACTION, RESET }
 
 	private String name;
 	private Type buttonType;

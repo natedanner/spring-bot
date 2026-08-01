@@ -17,7 +17,7 @@ public class ToDoItem {
 
 	public enum Status {
 		OPEN, COMPLETE
-	};
+	}
 	
 	private Integer number;
 	private String description;

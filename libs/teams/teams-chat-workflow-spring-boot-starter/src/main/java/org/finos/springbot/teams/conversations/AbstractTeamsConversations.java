@@ -6,16 +6,6 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.stream.Collectors;
 
-import org.finos.springbot.teams.TeamsException;
-import org.finos.springbot.teams.content.TeamsAddressable;
-import org.finos.springbot.teams.content.TeamsChannel;
-import org.finos.springbot.teams.content.TeamsChat;
-import org.finos.springbot.teams.content.TeamsMultiwayChat;
-import org.finos.springbot.teams.content.TeamsUser;
-import org.finos.springbot.teams.turns.CurrentTurnContext;
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.User;
-
 import com.microsoft.bot.builder.BotFrameworkAdapter;
 import com.microsoft.bot.builder.TurnContext;
 import com.microsoft.bot.builder.teams.TeamsInfo;
@@ -27,6 +17,11 @@ import com.microsoft.bot.schema.ConversationAccount;
 import com.microsoft.bot.schema.ConversationParameters;
 import com.microsoft.bot.schema.ConversationReference;
 import com.microsoft.bot.schema.ResourceResponse;
+import org.finos.springbot.teams.TeamsException;
+import org.finos.springbot.teams.content.*;
+import org.finos.springbot.teams.turns.CurrentTurnContext;
+import org.finos.springbot.workflow.content.Chat;
+import org.finos.springbot.workflow.content.User;
 
 /**
  * Teams doesn't seem to support lookup of the list of conversations a bot is 
@@ -39,11 +34,11 @@ import com.microsoft.bot.schema.ResourceResponse;
  */
 public abstract class AbstractTeamsConversations implements TeamsConversations {
 	
-	private SpringBotAppCredentials mac;
-	private BotFrameworkAdapter bfa;
-	private ChannelAccount botAccount;
+	private final SpringBotAppCredentials mac;
+	private final BotFrameworkAdapter bfa;
+	private final ChannelAccount botAccount;
 	
-	public AbstractTeamsConversations(BotFrameworkAdapter bfa, SpringBotAppCredentials mac, ChannelAccount botAccount) {
+	protected AbstractTeamsConversations(BotFrameworkAdapter bfa, SpringBotAppCredentials mac, ChannelAccount botAccount) {
 		super();
 		this.mac = mac;
 		this.bfa = bfa;
@@ -201,7 +196,7 @@ public abstract class AbstractTeamsConversations implements TeamsConversations {
 				
 				String out = "Chat With "+participants.stream()
 						.limit(5)
-						.map(cm -> cm.getName())
+						.map(ChannelAccount::getName)
 						.collect(Collectors.joining(", "));
 				
 				if (participants.size() > 5) {

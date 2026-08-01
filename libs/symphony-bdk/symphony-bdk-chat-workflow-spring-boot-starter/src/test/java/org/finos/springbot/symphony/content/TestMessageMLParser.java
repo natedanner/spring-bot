@@ -18,15 +18,16 @@ import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.finos.springbot.workflow.java.mapping.MessageMatcher;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.TestPropertySource;
 
 
-@SpringBootTest(classes = { 
-	SymphonyMockConfiguration.class, 
-	SymphonyContentConfig.class,
-	SymphonyDataHandlerCofig.class})
+@SpringBootTest(classes = {
+		SymphonyMockConfiguration.class,
+		SymphonyContentConfig.class,
+		SymphonyDataHandlerCofig.class})
 public class TestMessageMLParser  {
 
 	@Autowired

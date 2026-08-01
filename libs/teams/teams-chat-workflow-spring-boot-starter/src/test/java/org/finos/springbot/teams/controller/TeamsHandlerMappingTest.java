@@ -7,6 +7,23 @@ import java.util.Map;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiFunction;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.microsoft.bot.builder.TurnContext;
+import com.microsoft.bot.builder.TurnContextStateCollection;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.ActivityTypes;
+import com.microsoft.bot.schema.Attachment;
+import com.microsoft.bot.schema.ChannelAccount;
+import com.microsoft.bot.schema.ConversationAccount;
+import com.microsoft.bot.schema.Entity;
+import com.microsoft.bot.schema.Mention;
+import com.microsoft.bot.schema.ResourceResponse;
+import com.microsoft.bot.schema.teams.ChannelInfo;
+import com.microsoft.bot.schema.teams.FileConsentCard;
+import com.microsoft.bot.schema.teams.TeamsChannelData;
 import org.finos.springbot.teams.MockTeamsConfiguration;
 import org.finos.springbot.teams.TeamsWorkflowConfig;
 import org.finos.springbot.teams.content.TeamsChannel;
@@ -36,33 +53,16 @@ import org.junit.jupiter.api.Assertions;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.Mockito;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.MediaType;
 import org.springframework.test.context.ActiveProfiles;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.microsoft.bot.builder.TurnContext;
-import com.microsoft.bot.builder.TurnContextStateCollection;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.ActivityTypes;
-import com.microsoft.bot.schema.Attachment;
-import com.microsoft.bot.schema.ChannelAccount;
-import com.microsoft.bot.schema.ConversationAccount;
-import com.microsoft.bot.schema.Entity;
-import com.microsoft.bot.schema.Mention;
-import com.microsoft.bot.schema.ResourceResponse;
-import com.microsoft.bot.schema.teams.ChannelInfo;
-import com.microsoft.bot.schema.teams.FileConsentCard;
-import com.microsoft.bot.schema.teams.TeamsChannelData;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
 
 @SpringBootTest(classes = {
-		MockTeamsConfiguration.class, 
+		MockTeamsConfiguration.class,
 		TeamsWorkflowConfig.class,
 		DataHandlerConfig.class
 })
@@ -126,7 +126,7 @@ public class TeamsHandlerMappingTest extends AbstractHandlerMappingTest {
 		msg = ArgumentCaptor.forClass(Activity.class);
 		Mockito.verify(conv).handleActivity(msg.capture(), Mockito.any());
 		Activity out = msg.getValue();
-		if (out.getAttachments().size() > 0) {
+		if (!out.getAttachments().isEmpty()) {
 			Attachment a1 = out.getAttachments().get(0);
 			
 			if (a1.getContent() instanceof String) {
@@ -167,10 +167,10 @@ public class TeamsHandlerMappingTest extends AbstractHandlerMappingTest {
 	private void mockSetup() {
 		Mockito.when(conv.getUser(Mockito.any())).thenAnswer(iom -> {
 			ChannelAccount ca = (ChannelAccount) iom.getArgument(0);
-			if (ca.getName().equals(ROB_NAME)) {
+			if (ROB_NAME.equals(ca.getName())) {
 				return new TeamsUser("directchatid", ROB_NAME, ROB_EXAMPLE_EMAIL);
-			} else if (ca.getName().equals(BOT_NAME)) {
-				return new TeamsUser(""+BOT_ID, BOT_NAME, BOT_EMAIL);
+			} else if (BOT_NAME.equals(ca.getName())) {
+				return new TeamsUser(String.valueOf(BOT_ID), BOT_NAME, BOT_EMAIL);
 			}
 			
 			return null;
@@ -246,7 +246,7 @@ public class TeamsHandlerMappingTest extends AbstractHandlerMappingTest {
 		tcd.setChannel(ci);
 		out.setChannelData(tcd);
 		
-		ChannelAccount ca = new ChannelAccount(""+ROB_EXAMPLE_ID, ROB_NAME);
+		ChannelAccount ca = new ChannelAccount(String.valueOf(ROB_EXAMPLE_ID), ROB_NAME);
 		out.setFrom(ca);
 		
 		ChannelAccount to = botChannelAccount();
@@ -285,7 +285,7 @@ public class TeamsHandlerMappingTest extends AbstractHandlerMappingTest {
 
 
 	private ChannelAccount botChannelAccount() {
-		return new ChannelAccount(""+BOT_ID, BOT_NAME);
+		return new ChannelAccount(String.valueOf(BOT_ID), BOT_NAME);
 	}
 
 
@@ -304,7 +304,7 @@ public class TeamsHandlerMappingTest extends AbstractHandlerMappingTest {
 		out.setText("<at>"+BOT_NAME+"</at>");
 		ChannelAccount ca = new ChannelAccount();
 		ca.setName(BOT_NAME);
-		ca.setId(""+BOT_ID);
+		ca.setId(String.valueOf(BOT_ID));
 		out.setMentioned(ca);
 		return new Entity().setAs(out);
 	}

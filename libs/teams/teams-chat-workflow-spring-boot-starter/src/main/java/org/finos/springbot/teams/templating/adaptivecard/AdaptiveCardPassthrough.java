@@ -1,13 +1,12 @@
 package org.finos.springbot.teams.templating.adaptivecard;
 
-import org.finos.springbot.workflow.response.WorkResponse;
-
 import com.fasterxml.jackson.databind.JsonNode;
+import org.finos.springbot.workflow.response.WorkResponse;
 
 public class AdaptiveCardPassthrough {
 
-	private final static String ADAPTIVE_CARD = "AdaptiveCard";
-	private final static String ADAPTIVE_CARD_TYPE = "type";
+	private static final String ADAPTIVE_CARD = "AdaptiveCard";
+	private static final String ADAPTIVE_CARD_TYPE = "type";
 
 	private final JsonNode jsonNode;
 
@@ -24,7 +23,7 @@ public class AdaptiveCardPassthrough {
 			AdaptiveCardPassthrough passthrough = (AdaptiveCardPassthrough) wr.getFormObject();
 			JsonNode node = passthrough.getJsonNode();
 			JsonNode adaptiveNode = node.get(ADAPTIVE_CARD_TYPE);
-			return adaptiveNode.asText().equals(ADAPTIVE_CARD);
+			return ADAPTIVE_CARD.equals(adaptiveNode.asText());
 		}
 		
 		return false;

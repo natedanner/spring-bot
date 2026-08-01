@@ -2,8 +2,6 @@ package org.finos.springbot.symphony.data;
 
 import java.io.IOException;
 
-import org.finos.springbot.symphony.content.HashTag;
-
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.TreeNode;
@@ -19,6 +17,7 @@ import com.fasterxml.jackson.databind.deser.Deserializers;
 import com.fasterxml.jackson.databind.exc.InvalidFormatException;
 import com.fasterxml.jackson.databind.jsontype.TypeDeserializer;
 import com.fasterxml.jackson.databind.node.TextNode;
+import org.finos.springbot.symphony.content.HashTag;
 
 /**
  * Handles legacy hashtag format conversion to new 8.0.0 plus format.

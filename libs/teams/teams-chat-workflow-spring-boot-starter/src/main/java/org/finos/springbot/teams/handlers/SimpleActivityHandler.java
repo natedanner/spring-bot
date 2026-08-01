@@ -2,15 +2,14 @@ package org.finos.springbot.teams.handlers;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.ResourceResponse;
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.conversations.TeamsConversations;
 
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.ResourceResponse;
-
 public class SimpleActivityHandler implements ActivityHandler {
 
-	private TeamsConversations tc;
+	private final TeamsConversations tc;
 
 	public SimpleActivityHandler(TeamsConversations tc) {
 		this.tc = tc;

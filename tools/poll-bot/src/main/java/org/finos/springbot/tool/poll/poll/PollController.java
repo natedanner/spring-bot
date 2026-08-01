@@ -9,16 +9,8 @@ import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Collectors;
 
-import org.finos.springbot.workflow.annotations.ChatButton;
-import org.finos.springbot.workflow.annotations.ChatRequest;
-import org.finos.springbot.workflow.annotations.ChatResponseBody;
-import org.finos.springbot.workflow.annotations.ChatVariable;
-import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.Paragraph;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.annotations.*;
+import org.finos.springbot.workflow.content.*;
 import org.finos.springbot.workflow.conversations.AllConversations;
 import org.finos.springbot.workflow.form.Button;
 import org.finos.springbot.workflow.form.Button.Type;
@@ -30,6 +22,7 @@ import org.finos.springbot.workflow.response.MessageResponse;
 import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.finos.springbot.workflow.tags.HeaderDetails;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.TaskScheduler;
 import org.springframework.stereotype.Controller;
@@ -128,7 +121,7 @@ public class PollController {
 		List<Answer> responses = h.getFromHistory(Answer.class, pollId.getText()+ANSWER_SUFFIX, r, null);
 		
 		// make sure people only vote once
-		Set<User> seen = new HashSet<User>();
+		Set<User> seen = new HashSet<>();
  
 		List<Integer> counts = new ArrayList<>(q.options.size());
 		

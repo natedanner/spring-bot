@@ -2,9 +2,8 @@ package org.finos.springbot.symphony.form;
 
 import java.util.Map;
 
-import org.finos.springbot.workflow.form.FormConverter;
-
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.finos.springbot.workflow.form.FormConverter;
 
 public class SymphonyFormConverter extends FormConverter {
 

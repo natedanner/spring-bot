@@ -7,6 +7,7 @@ import java.util.Set;
 import java.util.function.Function;
 import java.util.regex.Pattern;
 
+import com.rometools.rome.feed.synd.SyndEntry;
 import org.finos.springbot.symphony.content.HashTag;
 import org.finos.springbot.tool.rssbot.feed.Article;
 import org.finos.springbot.tool.rssbot.feed.Feed;
@@ -22,11 +23,10 @@ import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
-
-import com.rometools.rome.feed.synd.SyndEntry;
 
 @Component
 public class TimedAlerter {
@@ -104,7 +104,7 @@ public class TimedAlerter {
 	
 	@Scheduled(cron = "0 0 0 4 * *")
 	public void firstOfTheMonth() {
-		onAllStreams(s -> pauseRunningStreams(s));
+		onAllStreams(this::pauseRunningStreams);
 	}
 
 	private int pauseRunningStreams(Addressable a) {

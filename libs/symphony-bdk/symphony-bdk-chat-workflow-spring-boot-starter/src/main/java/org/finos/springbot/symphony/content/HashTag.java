@@ -24,18 +24,18 @@ public final class HashTag extends Hashtag implements Tag {
 
 	@Override
 	public String getName() {
-		if (getValue().startsWith(""+getTagType().getPrefix())) {
+		if (getValue().startsWith(String.valueOf(getTagType().getPrefix()))) {
 			return getValue().substring(1);
 		} else {
 			return getValue();
 		}
 	}
 
-	public static final HashTag createID() {
+	public static HashTag createID() {
 		return createID(UUID.randomUUID());
 	}
 	
-	public static final HashTag createID(UUID id) {
+	public static HashTag createID(UUID id) {
 		return new HashTag(id.toString());
 	}
 }

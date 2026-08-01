@@ -3,7 +3,6 @@ package org.finos.springbot.symphony.form;
 import java.util.List;
 import java.util.Map;
 
-import com.symphony.bdk.gen.api.model.StreamType;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.symphony.conversations.SymphonyConversations;
 import org.finos.springbot.workflow.actions.Action;
@@ -16,12 +15,13 @@ import org.finos.springbot.workflow.form.FormConverter;
 import org.finos.springbot.workflow.form.FormValidationProcessor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.context.event.EventListener;
 
 import com.symphony.bdk.core.service.message.MessageService;
+import com.symphony.bdk.gen.api.model.StreamType;
 import com.symphony.bdk.gen.api.model.V4Message;
 import com.symphony.bdk.gen.api.model.V4SymphonyElementsAction;
 import com.symphony.bdk.spring.events.RealTimeEvent;
+import org.springframework.context.event.EventListener;
 
 /**
  * Takes an elements event and turns it into a workflow request.
@@ -76,9 +76,7 @@ public class ElementsHandler {
 			// if we're not in a room, address the user directly.
 			Addressable from = rr == null ? u : rr;
 			
-			FormAction ea = validationProcessor.validationCheck(verb, rr, currentForm, () -> {
-				return new FormAction(from, u, currentForm, verb, data);
-			});
+			FormAction ea = validationProcessor.validationCheck(verb, rr, currentForm, () -> new FormAction(from, u, currentForm, verb, data));
 			
 			if (ea != null) {
 				try {
@@ -93,7 +91,7 @@ public class ElementsHandler {
 				} finally {
 					Action.CURRENT_ACTION.set(Action.NULL_ACTION);
 				}	
-			};
+			}
 		} catch (Exception e) {
 			LOG.error("Couldn't handle event "+event, e);
 		}

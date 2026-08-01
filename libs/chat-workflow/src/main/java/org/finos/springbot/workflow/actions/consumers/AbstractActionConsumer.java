@@ -6,7 +6,7 @@ public abstract class AbstractActionConsumer implements ActionConsumer {
 
 	protected ErrorHandler errorHandler;
 
-	public AbstractActionConsumer(ErrorHandler errorHandler) {
+	protected AbstractActionConsumer(ErrorHandler errorHandler) {
 		super();
 		this.errorHandler = errorHandler;
 	}

@@ -1,9 +1,8 @@
 package org.finos.springbot.teams.conversations;
 
-import org.mockito.Mockito;
-
 import com.azure.identity.ClientCertificateCredential;
 import com.microsoft.bot.connector.authentication.CertificateAppCredentials;
+import org.mockito.Mockito;
 
 public class MockSpringBotMicrosoftAppCredentials implements SpringBotAppCredentials {
 

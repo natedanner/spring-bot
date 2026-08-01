@@ -6,10 +6,9 @@ import java.nio.file.Files;
 import java.util.HashMap;
 import java.util.Map;
 
-import org.finos.springbot.workflow.response.AttachmentResponse;
-
 import com.microsoft.bot.schema.Attachment;
 import com.microsoft.bot.schema.teams.FileConsentCard;
+import org.finos.springbot.workflow.response.AttachmentResponse;
 
 public class SimpleAttachmentHandler implements AttachmentHandler {
 

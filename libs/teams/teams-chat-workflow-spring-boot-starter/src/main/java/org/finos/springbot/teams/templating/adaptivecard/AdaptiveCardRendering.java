@@ -7,17 +7,17 @@ import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ArrayNode;
+import com.fasterxml.jackson.databind.node.JsonNodeFactory;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.finos.springbot.teams.history.StorageIDResponseHandler;
 import org.finos.springbot.workflow.actions.form.TableDeleteRows;
 import org.finos.springbot.workflow.actions.form.TableEditRow;
 import org.finos.springbot.workflow.templating.Rendering;
 import org.finos.springbot.workflow.templating.Variable;
-import org.springframework.util.StringUtils;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ArrayNode;
-import com.fasterxml.jackson.databind.node.JsonNodeFactory;
-import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.springframework.util.StringUtils;
 
 public class AdaptiveCardRendering implements Rendering<JsonNode> {
 	
@@ -67,8 +67,7 @@ public class AdaptiveCardRendering implements Rendering<JsonNode> {
 		
 	@Override
 	public ObjectNode list(List<JsonNode> contents) {
-		ObjectNode out = rows("emphasis", contents);
-		return out;
+		return rows("emphasis", contents);
 	}
 	
 	private ObjectNode rows(String style, List<JsonNode> rows) {
@@ -107,7 +106,7 @@ public class AdaptiveCardRendering implements Rendering<JsonNode> {
 	public JsonNode addFieldName(String field, JsonNode value) {
 		if (!StringUtils.hasText(field)) {
 			return null;
-		} else if (value.get("type").asText().equals("Input.Toggle")) {
+		} else if ("Input.Toggle".equals(value.get("type").asText())) {
 			ObjectNode on = (ObjectNode) value;
 			on.put("title", field);
 			return on;
@@ -117,8 +116,7 @@ public class AdaptiveCardRendering implements Rendering<JsonNode> {
 			return on;
 		} else {
 			JsonNode desc = description(field);
-			ObjectNode out = rows("", desc, rows("default", value));
-			return out;
+			return rows("", desc, rows("default", value));
 		}
 	}
 	
@@ -216,8 +214,7 @@ public class AdaptiveCardRendering implements Rendering<JsonNode> {
 
 	private String prettyPrint(String v) {
 		String text = v.substring(0, 1).toUpperCase()+v.substring(1).toLowerCase();
-		text = text.replace('_',' ');
-		return text;
+		return text.replace('_',' ');
 	}
 
 	@Override

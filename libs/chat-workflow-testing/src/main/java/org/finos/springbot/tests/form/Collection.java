@@ -3,9 +3,8 @@ package org.finos.springbot.tests.form;
 import java.util.ArrayList;
 import java.util.List;
 
-import org.finos.springbot.workflow.annotations.Work;
-
 import jakarta.validation.Valid;
+import org.finos.springbot.workflow.annotations.Work;
 
 @Work()
 public class Collection {

@@ -1,6 +1,7 @@
 package org.finos.springbot.workflow.java.resolvers;
 
 import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
+
 import org.springframework.core.PriorityOrdered;
 
 /**

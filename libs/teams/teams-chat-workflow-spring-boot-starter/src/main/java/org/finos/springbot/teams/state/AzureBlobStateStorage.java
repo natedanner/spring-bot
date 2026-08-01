@@ -15,15 +15,6 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import org.finos.springbot.entityjson.EntityJson;
-import org.finos.springbot.teams.TeamsException;
-import org.finos.springbot.teams.messages.MessageActivityHandler;
-import org.finos.springbot.workflow.data.EntityJsonConverter;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.util.StreamUtils;
-
 import com.azure.core.http.rest.PagedIterable;
 import com.azure.core.util.Context;
 import com.azure.storage.blob.BlobClient;
@@ -32,6 +23,15 @@ import com.azure.storage.blob.BlobServiceClient;
 import com.azure.storage.blob.models.BlobStorageException;
 import com.azure.storage.blob.models.TaggedBlobItem;
 import com.azure.storage.blob.options.FindBlobsOptions;
+import org.finos.springbot.entityjson.EntityJson;
+import org.finos.springbot.teams.TeamsException;
+import org.finos.springbot.teams.messages.MessageActivityHandler;
+import org.finos.springbot.workflow.data.EntityJsonConverter;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import org.springframework.http.HttpStatus;
+import org.springframework.util.StreamUtils;
 
 /**
  * This uses Azure's blob storage to store the data-history of chats with the bot. 
@@ -120,13 +120,13 @@ public class AzureBlobStateStorage extends AbstractStateStorage {
 		
 	}
 
-	private static final Map<String, Object> DONE = new HashMap<String, Object>();
+	private static final Map<String, Object> DONE = new HashMap<>();
 
 	class DuplicateCheckingIterator implements Iterator<Map<String, Object>> {
 		
-		Set<String> done = new HashSet<String>();
+		Set<String> done = new HashSet<>();
 		Iterator<TaggedBlobItem> underlying;
-		Map<String, Object> next = null;
+		Map<String, Object> next;
 		
 		public DuplicateCheckingIterator(Iterator<TaggedBlobItem> underlying) {
 			super();
@@ -176,8 +176,7 @@ public class AzureBlobStateStorage extends AbstractStateStorage {
 			
 			try {
 				String json = StreamUtils.copyToString(bcc.getBlobClient(name).openInputStream(), StandardCharsets.UTF_8);
-				EntityJson data = ejc.readValue(json);
-				return data;
+				return ejc.readValue(json);
 			} catch (Exception e) {
 				LOG.error("Couldn't retreive blob: "+name);
 				return null;
@@ -187,7 +186,7 @@ public class AzureBlobStateStorage extends AbstractStateStorage {
 
 	@Override
 	public Iterable<Map<String, Object>> retrieve(List<Filter> tags, boolean singleResultOnly) {
-		return new Iterable<Map<String,Object>>() {
+		return new Iterable<>() {
 			
 			@Override
 			public Iterator<Map<String, Object>> iterator() {

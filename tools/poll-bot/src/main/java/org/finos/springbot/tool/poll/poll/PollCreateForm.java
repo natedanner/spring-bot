@@ -2,16 +2,15 @@ package org.finos.springbot.tool.poll.poll;
 
 import java.time.temporal.ChronoUnit;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
 import org.apache.commons.lang3.StringUtils;
 import org.finos.springbot.workflow.annotations.Template;
 import org.finos.springbot.workflow.annotations.Work;
 
-import jakarta.validation.constraints.Max;
-import jakarta.validation.constraints.Min;
-
 
 @Work
-@Template(edit="poll-create-form")
+@Template(edit = "poll-create-form")
 public class PollCreateForm {
 
 	enum TimeUnit {
@@ -32,7 +31,7 @@ public class PollCreateForm {
 		public String toString() {
 			return StringUtils.capitalize(this.name().toLowerCase());
 		}
-	};
+	}
 
 	public String question;
 

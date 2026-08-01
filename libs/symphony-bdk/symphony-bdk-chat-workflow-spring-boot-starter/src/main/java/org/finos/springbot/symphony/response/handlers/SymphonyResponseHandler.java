@@ -10,26 +10,22 @@ import org.finos.springbot.symphony.conversations.StreamResolver;
 import org.finos.springbot.symphony.templating.SymphonyTemplateProvider;
 import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.data.DataHandler;
-import org.finos.springbot.workflow.response.AttachmentResponse;
-import org.finos.springbot.workflow.response.DataResponse;
-import org.finos.springbot.workflow.response.MessageResponse;
-import org.finos.springbot.workflow.response.Response;
-import org.finos.springbot.workflow.response.WorkResponse;
+import org.finos.springbot.workflow.response.*;
 import org.finos.springbot.workflow.response.handlers.ResponseHandler;
 import org.finos.springbot.workflow.response.templating.Markup;
 import org.finos.springbot.workflow.response.templating.MarkupTemplateProvider;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.beans.BeansException;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
-import org.springframework.util.ErrorHandler;
 
 import com.symphony.bdk.core.service.message.MessageService;
 import com.symphony.bdk.core.service.message.model.Attachment;
 import com.symphony.bdk.core.service.message.model.Message;
 import com.symphony.bdk.core.service.message.model.Message.MessageBuilder;
 import com.symphony.bdk.gen.api.model.V4Message;
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.util.ErrorHandler;
 
 public class SymphonyResponseHandler implements ResponseHandler<V4Message>, ApplicationContextAware {
 		

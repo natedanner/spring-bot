@@ -6,12 +6,8 @@ import java.util.List;
 import java.util.Map;
 import java.util.function.BiFunction;
 
-import org.finos.springbot.workflow.content.Content;
-import org.finos.springbot.workflow.content.Heading;
-import org.finos.springbot.workflow.content.Image;
-import org.finos.springbot.workflow.content.Link;
-import org.finos.springbot.workflow.content.OrderedContent;
-import org.finos.springbot.workflow.content.Table;
+import org.finos.springbot.workflow.content.*;
+
 import org.springframework.util.StringUtils;
 import org.springframework.web.util.HtmlUtils;
 

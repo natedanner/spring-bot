@@ -2,10 +2,6 @@ package org.finos.springbot.teams.form;
 
 import java.io.IOException;
 
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.conversations.AllConversations;
-
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.TreeNode;
@@ -19,6 +15,9 @@ import com.fasterxml.jackson.databind.JsonMappingException;
 import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.deser.Deserializers;
 import com.fasterxml.jackson.databind.node.TextNode;
+import org.finos.springbot.workflow.content.Chat;
+import org.finos.springbot.workflow.content.User;
+import org.finos.springbot.workflow.conversations.AllConversations;
 
 /**
  * Handles conversion of teams user picker back to User objects.
@@ -33,7 +32,7 @@ public class TeamsFormDeserializerModule extends Module {
 			TeamsFormDeserializerModule.class.getPackage().getName().toLowerCase(), 
 			"teams-form-deserializer-module");
 
-	private AllConversations tc;
+	private final AllConversations tc;
 	
 
 	@Override

@@ -1,9 +1,8 @@
 package org.finos.springbot.tests.controller;
 
-import org.finos.springbot.workflow.annotations.Work;
-
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
+import org.finos.springbot.workflow.annotations.Work;
 
 @Work()
 public class TestObject {

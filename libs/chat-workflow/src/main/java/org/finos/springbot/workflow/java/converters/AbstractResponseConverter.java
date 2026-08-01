@@ -6,7 +6,7 @@ public abstract class AbstractResponseConverter implements ResponseConverter {
 	
 	protected final ResponseHandlers rh;
 
-	public AbstractResponseConverter(ResponseHandlers rh) {
+	protected AbstractResponseConverter(ResponseHandlers rh) {
 		super();
 		this.rh = rh;
 	}

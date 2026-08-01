@@ -5,6 +5,16 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
+import com.microsoft.bot.builder.ChannelServiceHandler;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.AttachmentData;
+import com.microsoft.bot.schema.ChannelAccount;
+import com.microsoft.bot.schema.ConversationParameters;
+import com.microsoft.bot.schema.ConversationResourceResponse;
+import com.microsoft.bot.schema.ConversationsResult;
+import com.microsoft.bot.schema.PagedMembersResult;
+import com.microsoft.bot.schema.ResourceResponse;
+import com.microsoft.bot.schema.Transcript;
 import org.finos.springbot.teams.MockTeamsConfiguration;
 import org.finos.springbot.teams.TeamsWorkflowConfig;
 import org.finos.springbot.teams.bot.ChannelServiceController;
@@ -20,23 +30,13 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
+
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import com.microsoft.bot.builder.ChannelServiceHandler;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.AttachmentData;
-import com.microsoft.bot.schema.ChannelAccount;
-import com.microsoft.bot.schema.ConversationParameters;
-import com.microsoft.bot.schema.ConversationResourceResponse;
-import com.microsoft.bot.schema.ConversationsResult;
-import com.microsoft.bot.schema.PagedMembersResult;
-import com.microsoft.bot.schema.ResourceResponse;
-import com.microsoft.bot.schema.Transcript;
-
-@SpringBootTest(classes = { MockTeamsConfiguration.class, TeamsWorkflowConfig.class, DataHandlerConfig.class })
+@SpringBootTest(classes = {MockTeamsConfiguration.class, TeamsWorkflowConfig.class, DataHandlerConfig.class})
 @ActiveProfiles("teams")
 @ExtendWith(MockitoExtension.class)
 public class ChannelServiceControllerTest {
@@ -45,7 +45,7 @@ public class ChannelServiceControllerTest {
     ChannelServiceHandler handler;
 
     @InjectMocks
-    ChannelServiceController controller = new ChannelServiceController(handler) {};;
+    ChannelServiceController controller = new ChannelServiceController(handler) {};
 
     @Mock
     TeamsResponseHandler teamsResponseHandler;

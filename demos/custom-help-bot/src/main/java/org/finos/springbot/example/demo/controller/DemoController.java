@@ -3,6 +3,7 @@ package org.finos.springbot.example.demo.controller;
 import org.finos.springbot.workflow.annotations.ChatRequest;
 import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.response.MessageResponse;
+
 import org.springframework.stereotype.Controller;
 
 /**

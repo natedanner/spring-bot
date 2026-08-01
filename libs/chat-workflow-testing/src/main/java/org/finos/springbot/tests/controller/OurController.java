@@ -1,23 +1,12 @@
 package org.finos.springbot.tests.controller;
 
-import java.util.Arrays;
-import java.util.Collection;
-import java.util.Collections;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 import org.finos.springbot.workflow.annotations.ChatButton;
 import org.finos.springbot.workflow.annotations.ChatRequest;
 import org.finos.springbot.workflow.annotations.ChatVariable;
 import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.content.Addressable;
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.CodeBlock;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.Table;
-import org.finos.springbot.workflow.content.Tag;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.content.*;
 import org.finos.springbot.workflow.form.Button;
 import org.finos.springbot.workflow.form.Button.Type;
 import org.finos.springbot.workflow.form.ButtonList;
@@ -25,6 +14,7 @@ import org.finos.springbot.workflow.form.FormSubmission;
 import org.finos.springbot.workflow.response.AttachmentResponse;
 import org.finos.springbot.workflow.response.MessageResponse;
 import org.finos.springbot.workflow.response.WorkResponse;
+
 import org.springframework.stereotype.Controller;
 
 @Controller

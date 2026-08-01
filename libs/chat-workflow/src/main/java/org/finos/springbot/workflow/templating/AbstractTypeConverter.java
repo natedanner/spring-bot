@@ -17,7 +17,7 @@ public abstract class AbstractTypeConverter<X> implements TypeConverter<X> {
 	private final int priority;
 	protected final Rendering<X> r;
 
-	public AbstractTypeConverter(int priority, Rendering<X> r) {
+	protected AbstractTypeConverter(int priority, Rendering<X> r) {
 		super();
 		this.priority = priority;
 		this.r = r;

@@ -11,7 +11,7 @@ public abstract class AbstractTopLevelConverter<X, MODE> implements WithType<X>,
 	private final List<TypeConverter<X>> converters;
 	protected final Rendering<X> r;
 	
-	public AbstractTopLevelConverter(List<TypeConverter<X>> fieldConverters, Rendering<X> r) {
+	protected AbstractTopLevelConverter(List<TypeConverter<X>> fieldConverters, Rendering<X> r) {
 		this.converters = new ArrayList<>(fieldConverters);
 		this.r = r;
 		Collections.sort(this.converters, (a, b) -> Integer.compare(a.getPriority(), b.getPriority()));
@@ -40,7 +40,7 @@ public abstract class AbstractTopLevelConverter<X, MODE> implements WithType<X>,
 	 */
 	public WithField<X> topLevelFieldOutput() {
 		
-		return new WithField<X>() {
+		return new WithField<>() {
 			
 			public X apply(Field f, boolean editMode, Variable variable, WithType<X> contentHandler) {
 				Type t = f.getGenericType();

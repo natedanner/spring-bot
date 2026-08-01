@@ -2,18 +2,13 @@ package org.finos.springbot.teams.templating.adaptivecard;
 
 import java.util.List;
 
-import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.form.ButtonList;
-import org.finos.springbot.workflow.templating.AbstractTopLevelConverter;
-import org.finos.springbot.workflow.templating.Mode;
-import org.finos.springbot.workflow.templating.Rendering;
-import org.finos.springbot.workflow.templating.TypeConverter;
-import org.finos.springbot.workflow.templating.Variable;
-
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.JsonNodeFactory;
 import com.fasterxml.jackson.databind.node.ObjectNode;
+import org.finos.springbot.workflow.annotations.WorkMode;
+import org.finos.springbot.workflow.form.ButtonList;
+import org.finos.springbot.workflow.templating.*;
 
 /**
  * Takes a bean and converts it into a form with either an editable or display

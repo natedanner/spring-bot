@@ -1,23 +1,24 @@
 package org.finos.springbot.workflow.help;
 
-import org.finos.springbot.workflow.annotations.ChatRequest;
-import org.finos.springbot.workflow.content.Addressable;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.java.mapping.ChatHandlerMapping;
-import org.finos.springbot.workflow.java.mapping.ChatHandlerMethod;
-import org.finos.springbot.workflow.java.mapping.ChatMapping;
-import org.springframework.beans.BeansException;
-import org.springframework.context.ApplicationContext;
-import org.springframework.context.ApplicationContextAware;
-import org.springframework.core.ResolvableType;
-import org.springframework.util.StringUtils;
-
 import java.lang.reflect.Method;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
+
+import org.finos.springbot.workflow.annotations.ChatRequest;
+import org.finos.springbot.workflow.content.Addressable;
+import org.finos.springbot.workflow.content.User;
+import org.finos.springbot.workflow.java.mapping.ChatHandlerMapping;
+import org.finos.springbot.workflow.java.mapping.ChatHandlerMethod;
+import org.finos.springbot.workflow.java.mapping.ChatMapping;
+
+import org.springframework.beans.BeansException;
+import org.springframework.context.ApplicationContext;
+import org.springframework.context.ApplicationContextAware;
+import org.springframework.core.ResolvableType;
+import org.springframework.util.StringUtils;
 
 /**
  * Builds help menu from the @ChatRequest annotations.
@@ -38,10 +39,8 @@ public class HelpController implements ApplicationContextAware {
 	
 	protected String defaultDescription(Method m) {
 		return Arrays.stream(Optional.ofNullable(m.getName()).orElse("").split(DEFAULT_FORMATTER_PATTERN))
-			.map(word -> {
-				return null != word && !word.trim().isEmpty() ? Character.toUpperCase(word.charAt(0)) + word.substring(1)
-					: "";
-			})
+			.map(word -> null != word && !word.trim().isEmpty() ? Character.toUpperCase(word.charAt(0)) + word.substring(1)
+					: "")
 			.collect(Collectors.joining(" "));
 	}
 
@@ -62,12 +61,8 @@ public class HelpController implements ApplicationContextAware {
 
 	private boolean includeInHelp(ChatMapping<ChatRequest> hm) {
 		ChatRequest e = hm.getMapping();
-		
-		if (!e.addToHelp()) {
-			return false;
-		}
-		
-		return true;
+
+		return e.addToHelp();
 	}
 
 	private CommandDescription convertToCommandDescriptions(ChatMapping<ChatRequest> hm) {

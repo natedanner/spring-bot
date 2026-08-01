@@ -7,6 +7,7 @@ import java.util.function.BiFunction;
 
 import org.finos.springbot.workflow.content.Content;
 import org.finos.springbot.workflow.response.MessageResponse;
+
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.util.StreamUtils;
 
@@ -16,7 +17,7 @@ public abstract class AbstractMarkupTemplateProvider<X extends Markup> extends A
 	
 	private final BiFunction<Content, X, String> converter;
 	
-	public AbstractMarkupTemplateProvider(String templatePrefix, String templateSuffix, String defaultTemplateName, ResourceLoader rl, BiFunction<Content, X,  String> converter) {
+	protected AbstractMarkupTemplateProvider(String templatePrefix, String templateSuffix, String defaultTemplateName, ResourceLoader rl, BiFunction<Content, X,  String> converter) {
 		super(templatePrefix, templateSuffix, defaultTemplateName, rl);
 		this.converter = converter;
 	}

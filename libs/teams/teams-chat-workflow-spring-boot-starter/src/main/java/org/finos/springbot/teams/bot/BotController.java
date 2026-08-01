@@ -1,12 +1,16 @@
 package org.finos.springbot.teams.bot;
 
 
+import java.util.concurrent.CompletableFuture;
+import java.util.concurrent.CompletionException;
+
 import com.microsoft.bot.builder.Bot;
 import com.microsoft.bot.connector.authentication.AuthenticationException;
 import com.microsoft.bot.integration.BotFrameworkHttpAdapter;
 import com.microsoft.bot.schema.Activity;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,25 +18,22 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
-import java.util.concurrent.CompletableFuture;
-import java.util.concurrent.CompletionException;
-
 /**
-* <p>
-* This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
-* As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
-* </p>
-*
-*<p> 
-* This is the default controller that will receive incoming Channel Activity
-* messages.
-*</p> 
-* <p>
-* This controller is suitable in most cases. Bots that want to use this
-* controller should do so by using the @Import({BotController.class})
-* annotation. See any of the samples Application class for an example.
-* </p>
-*/
+ * <p>
+ * This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
+ * As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
+ * </p>
+ *
+ *<p> 
+ * This is the default controller that will receive incoming Channel Activity
+ * messages.
+ *</p> 
+ * <p>
+ * This controller is suitable in most cases. Bots that want to use this
+ * controller should do so by using the @Import({BotController.class})
+ * annotation. See any of the samples Application class for an example.
+ * </p>
+ */
 @RestController
 public class BotController {
  /**

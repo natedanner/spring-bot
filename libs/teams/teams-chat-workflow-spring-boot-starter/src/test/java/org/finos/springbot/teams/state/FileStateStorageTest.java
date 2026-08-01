@@ -18,11 +18,12 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.TestInstance;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 
-@SpringBootTest(classes = { MockTeamsConfiguration.class, DataHandlerConfig.class })
+@SpringBootTest(classes = {MockTeamsConfiguration.class, DataHandlerConfig.class})
 @ActiveProfiles("teams")
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 public class FileStateStorageTest extends AbstractStateStorageTest {
@@ -30,7 +31,7 @@ public class FileStateStorageTest extends AbstractStateStorageTest {
 	@Autowired
 	EntityJsonConverter ejc;
 
-	private String tmpdir = System.getProperty("java.io.tmpdir") + File.separator + "file-test" + File.separator;;
+	private String tmpdir = System.getProperty("java.io.tmpdir") + File.separator + "file-test" + File.separator;
 
 	@BeforeEach
 	public void setup() throws IOException {
@@ -46,7 +47,7 @@ public class FileStateStorageTest extends AbstractStateStorageTest {
 	public void testCantStoreMultipleNestedDirectories() throws IOException {
 		Map<String, Object> somedata = Collections.singletonMap("a", "b");
 
-		Map<String, String> tagsForTheFileB = new HashMap<String, String>();
+		Map<String, String> tagsForTheFileB = new HashMap<>();
 		tagsForTheFileB.put("addressable", "two");
 		tagsForTheFileB.put("object2", "tag");
 

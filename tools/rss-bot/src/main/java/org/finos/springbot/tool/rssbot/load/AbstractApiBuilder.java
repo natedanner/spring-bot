@@ -6,17 +6,17 @@ import javax.net.ssl.TrustManager;
 public abstract class AbstractApiBuilder implements ConfigurableApiBuilder {
 
 	public String url;
-	protected KeyManager[] keyManagers = null;
-	protected TrustManager[] trustManagers = null;
+	protected KeyManager[] keyManagers;
+	protected TrustManager[] trustManagers;
 	
-	public AbstractApiBuilder() {
+	protected AbstractApiBuilder() {
 	}
 	
-	public AbstractApiBuilder(String url) {
+	protected AbstractApiBuilder(String url) {
 		this.url = url;
 	}
 	
-	public AbstractApiBuilder(String url, KeyManager[] keyManagers) {
+	protected AbstractApiBuilder(String url, KeyManager[] keyManagers) {
 		this.url = url;
 		this.keyManagers = keyManagers;
 	}
@@ -25,7 +25,7 @@ public abstract class AbstractApiBuilder implements ConfigurableApiBuilder {
 	protected String user;
 	protected String password;
 	protected int port;
-	protected Long connectTimeout = null;
+	protected Long connectTimeout;
 	
 	@Override
 	public void setProxyDetails(String proxyHost, String user, String password, int port) {

@@ -5,7 +5,7 @@ import java.lang.reflect.Type;
 public abstract class AbstractTableConverter<X> extends AbstractComplexTypeConverter<X> {
 
 
-    public AbstractTableConverter(int priority, TableRendering<X> r) {
+    protected AbstractTableConverter(int priority, TableRendering<X> r) {
         super(priority, r);
     }
 	

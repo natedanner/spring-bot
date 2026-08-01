@@ -3,11 +3,7 @@ package org.finos.springbot.teams.templating.thymeleaf;
 import java.util.List;
 
 import org.finos.springbot.workflow.annotations.WorkMode;
-import org.finos.springbot.workflow.templating.AbstractTopLevelConverter;
-import org.finos.springbot.workflow.templating.Mode;
-import org.finos.springbot.workflow.templating.Rendering;
-import org.finos.springbot.workflow.templating.TypeConverter;
-import org.finos.springbot.workflow.templating.Variable;
+import org.finos.springbot.workflow.templating.*;
 
 public class ThymeleafTemplater extends AbstractTopLevelConverter<String, WorkMode> {
 

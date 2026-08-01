@@ -2,15 +2,10 @@ package org.finos.springbot.teams.conversations;
 
 import static org.finos.springbot.teams.state.TeamsStateStorage.ADDRESSABLE_KEY;
 
-import java.util.ArrayList;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.HashSet;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
-import java.util.Set;
+import java.util.*;
 
+import com.microsoft.bot.builder.BotFrameworkAdapter;
+import com.microsoft.bot.schema.ChannelAccount;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.content.TeamsChat;
@@ -19,9 +14,6 @@ import org.finos.springbot.teams.state.TeamsStateStorage;
 import org.finos.springbot.teams.state.TeamsStateStorage.Filter;
 import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.content.Chat;
-
-import com.microsoft.bot.builder.BotFrameworkAdapter;
-import com.microsoft.bot.schema.ChannelAccount;
 
 public class StateStorageBasedTeamsConversations extends AbstractTeamsConversations {
 	
@@ -53,8 +45,7 @@ public class StateStorageBasedTeamsConversations extends AbstractTeamsConversati
 		filters.add(new Filter(ADDRESSABLE_INFO));
 		filters.add(new Filter(ADDRESSABLE_TYPE, CHAT, "="));
 		Iterable<Map<String, Object>> it = tss.retrieve(filters, false);
-		Set<TeamsChat> out = new HashSet<>(StateStorageBasedTeamsHistory.findObjectsFromItems(TeamsChat.class, it));
-		return out;
+		return new HashSet<>(StateStorageBasedTeamsHistory.findObjectsFromItems(TeamsChat.class, it));
 	}
 
 	@Override
@@ -76,7 +67,7 @@ public class StateStorageBasedTeamsConversations extends AbstractTeamsConversati
 		} else {
 			List<Map<String, Object>> list = Collections.singletonList(data.get());
 			List<TeamsChat> out =  StateStorageBasedTeamsHistory.findObjectsFromItems(TeamsChat.class, list);
-			if (out.size() > 0) {
+			if (!out.isEmpty()) {
 				return out.get(0);
 			} else {
 				return null;

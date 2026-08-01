@@ -4,15 +4,10 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import org.finos.springbot.workflow.content.BlockQuote;
-import org.finos.springbot.workflow.content.Content;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.OrderedList;
-import org.finos.springbot.workflow.content.Paragraph;
-import org.finos.springbot.workflow.content.UnorderedList;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.content.*;
 import org.finos.springbot.workflow.history.AllHistory;
 import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
+
 import org.springframework.beans.factory.BeanFactory;
 import org.springframework.beans.factory.NoSuchBeanDefinitionException;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -78,7 +73,7 @@ public class ResolverConfig {
 	@Bean
 	@ConditionalOnMissingBean
 	public MessagePartWorkflowResolverFactory messagePartWorkflowResolverFactory() {
-		List<Class<? extends Content>> allowedTypes = new ArrayList<Class<? extends Content>>();
+		List<Class<? extends Content>> allowedTypes = new ArrayList<>();
 		allowedTypes.add(BlockQuote.class);
 		allowedTypes.add(Message.class);
 		allowedTypes.add(OrderedList.class);

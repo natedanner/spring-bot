@@ -5,6 +5,7 @@ import java.util.Collection;
 import org.finos.springbot.workflow.java.mapping.ChatHandlerExecutor;
 import org.finos.springbot.workflow.response.Response;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
+
 import org.springframework.beans.BeansException;
 import org.springframework.context.ApplicationContext;
 import org.springframework.context.ApplicationContextAware;

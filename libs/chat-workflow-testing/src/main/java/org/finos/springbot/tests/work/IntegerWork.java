@@ -1,9 +1,8 @@
 package org.finos.springbot.tests.work;
 
-import org.finos.springbot.workflow.annotations.Work;
-
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import org.finos.springbot.workflow.annotations.Work;
 
 @Work
 public class IntegerWork {

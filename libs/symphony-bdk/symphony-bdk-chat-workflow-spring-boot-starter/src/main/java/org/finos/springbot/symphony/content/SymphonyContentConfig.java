@@ -6,19 +6,8 @@ import java.util.Map;
 
 import org.finos.springbot.symphony.content.serialization.MessageMLParser;
 import org.finos.springbot.symphony.content.serialization.SymphonyMarkupWriter;
-import org.finos.springbot.workflow.content.BlockQuote;
-import org.finos.springbot.workflow.content.CodeBlock;
-import org.finos.springbot.workflow.content.Content;
-import org.finos.springbot.workflow.content.Heading;
-import org.finos.springbot.workflow.content.Image;
-import org.finos.springbot.workflow.content.Link;
-import org.finos.springbot.workflow.content.Message;
-import org.finos.springbot.workflow.content.OrderedList;
-import org.finos.springbot.workflow.content.Paragraph;
-import org.finos.springbot.workflow.content.Table;
-import org.finos.springbot.workflow.content.UnorderedList;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.content.Word;
+import org.finos.springbot.workflow.content.*;
+
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

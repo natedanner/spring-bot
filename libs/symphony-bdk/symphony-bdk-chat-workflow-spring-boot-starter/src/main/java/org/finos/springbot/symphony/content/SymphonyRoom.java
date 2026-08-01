@@ -3,15 +3,15 @@ package org.finos.springbot.symphony.content;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.finos.springbot.workflow.annotations.Work;
 import org.finos.springbot.workflow.content.Chat;
 import org.symphonyoss.Taxonomy;
 import org.symphonyoss.TaxonomyElement;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
 import com.symphony.user.StreamID;
 
-@Work(jsonTypeName = { "org.finos.symphony.toolkit.workflow.content.chat" }, index = false)
+@Work(jsonTypeName = {"org.finos.symphony.toolkit.workflow.content.chat"}, index = false)
 public class SymphonyRoom extends Taxonomy implements Chat, SymphonyAddressable {
 
 	public SymphonyRoom() {
@@ -22,7 +22,7 @@ public class SymphonyRoom extends Taxonomy implements Chat, SymphonyAddressable 
 	}
 	
 	private static List<TaxonomyElement> createTaxonomy(String name, String streamId) {
-		List<TaxonomyElement> out = new ArrayList<TaxonomyElement>();
+		List<TaxonomyElement> out = new ArrayList<>();
 		if (streamId != null) {
 			out.add(new StreamID(streamId));
 		} else {

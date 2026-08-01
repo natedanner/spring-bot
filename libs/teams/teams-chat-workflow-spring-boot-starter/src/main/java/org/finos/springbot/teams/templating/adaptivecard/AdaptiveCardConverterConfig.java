@@ -2,26 +2,17 @@ package org.finos.springbot.teams.templating.adaptivecard;
 
 import java.util.List;
 
+import com.fasterxml.jackson.databind.JsonNode;
 import org.finos.springbot.teams.TeamsWorkflowConfig;
 import org.finos.springbot.workflow.content.Chat;
 import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.templating.BeanConverter;
-import org.finos.springbot.workflow.templating.BooleanConverter;
-import org.finos.springbot.workflow.templating.ChatConverter;
-import org.finos.springbot.workflow.templating.CollectionConverter;
-import org.finos.springbot.workflow.templating.DropdownAnnotationConverter;
-import org.finos.springbot.workflow.templating.EnumConverter;
-import org.finos.springbot.workflow.templating.TextFieldConverter;
-import org.finos.springbot.workflow.templating.TimeConverter;
-import org.finos.springbot.workflow.templating.TypeConverter;
-import org.finos.springbot.workflow.templating.UserConverter;
+import org.finos.springbot.workflow.templating.*;
+
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.autoconfigure.AutoConfigureBefore;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-
-import com.fasterxml.jackson.databind.JsonNode;
 
 @Configuration
 @AutoConfigureBefore({TeamsWorkflowConfig.class})
@@ -35,7 +26,7 @@ public class AdaptiveCardConverterConfig {
 	@Bean
 	@Qualifier("adaptivecard")
 	protected BeanConverter<JsonNode> acBeanConverter(AdaptiveCardRendering r) {
-		return new BeanConverter<JsonNode>(r);
+		return new BeanConverter<>(r);
 	}
 	
 	@Bean
@@ -59,7 +50,7 @@ public class AdaptiveCardConverterConfig {
 	@Bean
 	@Qualifier("adaptivecard")
 	protected TimeConverter<JsonNode> acTimeConverter(AdaptiveCardRendering r) {
-		return new TimeConverter<JsonNode>(r);
+		return new TimeConverter<>(r);
 	}
 	
 	@Bean

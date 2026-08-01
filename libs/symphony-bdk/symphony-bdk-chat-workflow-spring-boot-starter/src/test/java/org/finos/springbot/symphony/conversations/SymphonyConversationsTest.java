@@ -17,9 +17,6 @@ import org.finos.springbot.tests.controller.AbstractHandlerMappingTest;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 
 import com.symphony.bdk.core.service.message.MessageService;
 import com.symphony.bdk.core.service.stream.StreamService;
@@ -34,11 +31,14 @@ import com.symphony.bdk.gen.api.model.StreamType.TypeEnum;
 import com.symphony.bdk.gen.api.model.V3RoomAttributes;
 import com.symphony.bdk.gen.api.model.V3RoomDetail;
 import com.symphony.bdk.gen.api.model.V3RoomSearchResults;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-@SpringBootTest(classes = { 
-	SymphonyMockConfiguration.class, 
-	SymphonyWorkflowConfig.class,
+@SpringBootTest(classes = {
+		SymphonyMockConfiguration.class,
+		SymphonyWorkflowConfig.class,
 })
 @ActiveProfiles(value = "symphony")
 public class SymphonyConversationsTest {
@@ -59,7 +59,7 @@ public class SymphonyConversationsTest {
 		
 //		// create room
 		
-		List<Long> l = new ArrayList<Long>();
+		List<Long> l = new ArrayList<>();
 		l.add(AbstractHandlerMappingTest.ROB_EXAMPLE_ID);	// robski
 		l.add(AbstractHandlerMappingTest.BOT_ID); // the bot
 		

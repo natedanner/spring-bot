@@ -3,6 +3,8 @@ package org.finos.springbot.symphony;
 import java.util.List;
 import java.util.function.BiFunction;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.finos.springbot.ChatWorkflowConfig;
 import org.finos.springbot.symphony.content.SymphonyContentConfig;
 import org.finos.springbot.symphony.content.SymphonyUser;
@@ -33,6 +35,14 @@ import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.finos.springbot.workflow.form.FormValidationProcessor;
 import org.finos.springbot.workflow.response.templating.AbstractMarkupTemplateProvider;
 import org.finos.springbot.workflow.response.templating.Markup;
+
+import com.symphony.bdk.core.config.model.BdkConfig;
+import com.symphony.bdk.core.service.message.MessageService;
+import com.symphony.bdk.core.service.session.SessionService;
+import com.symphony.bdk.core.service.stream.StreamService;
+import com.symphony.bdk.core.service.user.UserService;
+import com.symphony.bdk.gen.api.RoomMembershipApi;
+import com.symphony.bdk.spring.SymphonyBdkAutoConfiguration;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnMissingBean;
@@ -43,16 +53,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.validation.Validator;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.symphony.bdk.core.config.model.BdkConfig;
-import com.symphony.bdk.core.service.message.MessageService;
-import com.symphony.bdk.core.service.session.SessionService;
-import com.symphony.bdk.core.service.stream.StreamService;
-import com.symphony.bdk.core.service.user.UserService;
-import com.symphony.bdk.gen.api.RoomMembershipApi;
-import com.symphony.bdk.spring.SymphonyBdkAutoConfiguration;
-
 /**
  * Symphony beans needing the workflow bean to be defined.
  * 
@@ -61,11 +61,11 @@ import com.symphony.bdk.spring.SymphonyBdkAutoConfiguration;
  */
 @Configuration
 @Import({
-	SymphonyBdkAutoConfiguration.class,
-	ChatWorkflowConfig.class, 
-	FreemarkerTypeConverterConfig.class, 
-	SymphonyContentConfig.class,
-	SymphonyDataHandlerCofig.class})
+		SymphonyBdkAutoConfiguration.class,
+		ChatWorkflowConfig.class,
+		FreemarkerTypeConverterConfig.class,
+		SymphonyContentConfig.class,
+		SymphonyDataHandlerCofig.class})
 @Profile(value = "symphony")
 public class SymphonyWorkflowConfig {
 	

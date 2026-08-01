@@ -7,14 +7,14 @@ import org.finos.springbot.entities.VersionSpaceHelp;
 import org.finos.springbot.entityjson.VersionSpace;
 import org.finos.springbot.workflow.data.DataHandlerConfig;
 import org.finos.springbot.workflow.data.EntityJsonConverter;
-import org.springframework.beans.factory.InitializingBean;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.context.annotation.Import;
 
 import com.symphony.user.DisplayName;
 import com.symphony.user.EmailAddress;
 import com.symphony.user.StreamID;
+import org.springframework.beans.factory.InitializingBean;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Import;
 
 @Configuration
 @Import(DataHandlerConfig.class)

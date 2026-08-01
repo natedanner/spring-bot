@@ -2,11 +2,7 @@ package org.finos.springbot.tests.controller;
 
 
 
-import java.util.Arrays;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import org.finos.springbot.workflow.annotations.ChatRequest;
 import org.finos.springbot.workflow.content.Chat;
@@ -21,6 +17,7 @@ import org.finos.springbot.workflow.java.mapping.ChatRequestChatHandlerMapping;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.test.context.TestPropertySource;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
@@ -29,16 +26,16 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @ExtendWith(SpringExtension.class)
 @TestPropertySource(
 		properties = {
-			"bdk.bot.username="+AbstractHandlerMappingTest.BOT_NAME,
-			"logging.level.org.finos.springbot=TRACE"
+				"bdk.bot.username=" + AbstractHandlerMappingTest.BOT_NAME,
+				"logging.level.org.finos.springbot=TRACE"
 		})
 public abstract class AbstractHandlerMappingTest {
 	
 	public static final String BOT_NAME = "Dummy Bot";
 	public static final String BOT_EMAIL = "dummybot@example.com";
-	public static final long BOT_ID = 654321l;
+	public static final long BOT_ID = 654321L;
 	public static final String ROB_EXAMPLE_EMAIL = "rob@example.com";
-	public static final long ROB_EXAMPLE_ID = 765l;
+	public static final long ROB_EXAMPLE_ID = 765L;
 	public static final String ROB_NAME =  "Robert Moffat";
 	public static final String CHAT_ID = "abc123";
 

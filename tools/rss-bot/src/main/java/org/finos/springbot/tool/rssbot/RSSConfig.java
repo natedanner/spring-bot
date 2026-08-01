@@ -13,6 +13,7 @@ import org.finos.springbot.workflow.content.Message;
 import org.finos.springbot.workflow.history.AllHistory;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.finos.springbot.workflow.welcome.RoomWelcomeEventConsumer;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.context.properties.EnableConfigurationProperties;
 import org.springframework.context.annotation.Bean;

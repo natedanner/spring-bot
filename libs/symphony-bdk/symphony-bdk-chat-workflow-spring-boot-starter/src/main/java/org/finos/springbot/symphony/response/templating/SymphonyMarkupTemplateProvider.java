@@ -5,6 +5,7 @@ import java.util.function.BiFunction;
 import org.finos.springbot.workflow.content.Content;
 import org.finos.springbot.workflow.response.templating.Markup;
 import org.finos.springbot.workflow.response.templating.SimpleMarkupTemplateProvider;
+
 import org.springframework.core.io.ResourceLoader;
 
 public class SymphonyMarkupTemplateProvider extends SimpleMarkupTemplateProvider {

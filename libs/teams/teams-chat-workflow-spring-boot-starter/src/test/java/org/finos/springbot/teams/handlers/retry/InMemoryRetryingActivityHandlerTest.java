@@ -5,6 +5,13 @@ import java.util.Set;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutionException;
 
+import com.microsoft.bot.connector.rest.ErrorResponseException;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.ResourceResponse;
+import okhttp3.MediaType;
+import okhttp3.Protocol;
+import okhttp3.Request;
+import okhttp3.ResponseBody;
 import org.finos.springbot.teams.content.TeamsChannel;
 import org.finos.springbot.teams.conversations.TeamsConversations;
 import org.junit.jupiter.api.Assertions;
@@ -13,20 +20,12 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
+import retrofit2.Response;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
-
-import com.microsoft.bot.connector.rest.ErrorResponseException;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.ResourceResponse;
-
-import okhttp3.MediaType;
-import okhttp3.Protocol;
-import okhttp3.Request;
-import okhttp3.ResponseBody;
-import retrofit2.Response;
 
 @ActiveProfiles("teams")
 @ExtendWith(SpringExtension.class)
@@ -35,7 +34,7 @@ public class InMemoryRetryingActivityHandlerTest {
 	@MockitoBean
 	TeamsConversations conv;
 
-	int go = 0;
+	int go;
 	int passEvery = 3;
 	
 	Set<Thread> allUsedThreads = new HashSet<>();

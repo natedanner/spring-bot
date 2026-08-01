@@ -10,6 +10,10 @@ import java.util.Map;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.finos.springbot.teams.content.TeamsMultiwayChat;
 import org.finos.springbot.teams.content.TeamsUser;
 import org.finos.springbot.teams.templating.adaptivecard.AdaptiveCardConverterConfig;
@@ -27,16 +31,12 @@ import org.finos.springbot.workflow.templating.Mode;
 import org.finos.springbot.workflow.templating.WorkTemplater;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.StreamUtils;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-
-@SpringBootTest(classes = { 
+@SpringBootTest(classes = {
 		AdaptiveCardConverterConfig.class
 })
 public class TeamsAdaptiveCardTemplatingTest extends AbstractTemplatingTest {
@@ -75,7 +75,7 @@ public class TeamsAdaptiveCardTemplatingTest extends AbstractTemplatingTest {
 	    	// populate with at least one button
 	    	Map<String, Object> data = workResponse.getData();
 	    	ButtonList bl = (ButtonList) data.get(ButtonList.KEY);
-	    	if ((bl == null) || (bl.getContents().size() == 0)) {
+	    	if ((bl == null) || (bl.getContents().isEmpty())) {
 	    		data.put(ButtonList.KEY, new ButtonList(
 	    				Arrays.asList(new Button("test", Button.Type.ACTION, "Submit"))));
 	    	}

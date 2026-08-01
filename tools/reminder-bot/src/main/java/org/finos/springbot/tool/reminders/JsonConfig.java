@@ -1,11 +1,11 @@
 package org.finos.springbot.tool.reminders;
 
+import com.fasterxml.jackson.databind.SerializationFeature;
 import org.finos.springbot.workflow.data.EntityJsonConverter;
+
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Configuration;
-
-import com.fasterxml.jackson.databind.SerializationFeature;
 
 @Configuration
 public class JsonConfig implements InitializingBean {

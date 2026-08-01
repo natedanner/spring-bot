@@ -3,20 +3,16 @@ package org.finos.springbot.symphony.content;
 import java.util.ArrayList;
 import java.util.List;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.fasterxml.jackson.annotation.JsonIncludeProperties;
 import org.finos.springbot.workflow.annotations.Work;
 import org.finos.springbot.workflow.content.Tag;
 import org.finos.springbot.workflow.content.User;
 import org.symphonyoss.TaxonomyElement;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIncludeProperties;
-import com.symphony.user.DisplayName;
-import com.symphony.user.EmailAddress;
-import com.symphony.user.Mention;
-import com.symphony.user.StreamID;
-import com.symphony.user.UserId;
+import com.symphony.user.*;
 
-@Work(jsonTypeName = { "com.symphony.user.mention", "org.finos.symphony.toolkit.workflow.content.userDef"}, index = false)
+@Work(jsonTypeName = {"com.symphony.user.mention", "org.finos.symphony.toolkit.workflow.content.userDef"}, index = false)
 @JsonIncludeProperties({"id", "version"})
 public final class SymphonyUser extends Mention implements User, SymphonyContent, SymphonyAddressable, Tag {
 		
@@ -32,9 +28,9 @@ public final class SymphonyUser extends Mention implements User, SymphonyContent
 	 * This ensures that each element of the taxonomy appears in the same place in the list each time
 	 */
 	private static List<TaxonomyElement> createTaxonomy(Long userId, String displayName, String emailAddress) {
-		List<TaxonomyElement> out = new ArrayList<TaxonomyElement>();
+		List<TaxonomyElement> out = new ArrayList<>();
 		if (userId != null) {
-			out.add(new UserId(""+userId));
+			out.add(new UserId(String.valueOf(userId)));
 		} else {
 			out.add(null);
 		}

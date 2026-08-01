@@ -3,6 +3,15 @@ package org.finos.springbot.teams;
 import java.io.IOException;
 import java.util.List;
 
+import com.azure.storage.blob.BlobServiceClient;
+import com.azure.storage.blob.BlobServiceClientBuilder;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import com.microsoft.bot.builder.TurnContext;
+import com.microsoft.bot.builder.teams.TeamsActivityHandler;
+import com.microsoft.bot.connector.teams.TeamsConnectorClient;
+import com.microsoft.bot.integration.BotFrameworkHttpAdapter;
+import com.microsoft.bot.schema.ChannelAccount;
 import org.finos.springbot.ChatWorkflowConfig;
 import org.finos.springbot.teams.bot.BotController;
 import org.finos.springbot.teams.content.TeamsContentConfig;
@@ -43,6 +52,7 @@ import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.finos.springbot.workflow.form.FormValidationProcessor;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.beans.factory.InitializingBean;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
@@ -55,16 +65,6 @@ import org.springframework.context.annotation.Profile;
 import org.springframework.core.io.DefaultResourceLoader;
 import org.springframework.validation.Validator;
 
-import com.azure.storage.blob.BlobServiceClient;
-import com.azure.storage.blob.BlobServiceClientBuilder;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
-import com.microsoft.bot.builder.TurnContext;
-import com.microsoft.bot.builder.teams.TeamsActivityHandler;
-import com.microsoft.bot.connector.teams.TeamsConnectorClient;
-import com.microsoft.bot.integration.BotFrameworkHttpAdapter;
-import com.microsoft.bot.schema.ChannelAccount;
-
 /**
  * Symphony beans needing the workflow bean to be defined.
  * 
@@ -73,13 +73,13 @@ import com.microsoft.bot.schema.ChannelAccount;
  */
 @Configuration
 @Import({
-	ChatWorkflowConfig.class, 
-	TeamsContentConfig.class,
-	ThymeleafEngineConfig.class,
-	AdaptiveCardConverterConfig.class,
-	ThymeleafConverterConfig.class,
-	TeamsConversationsConfig.class
-	})
+		ChatWorkflowConfig.class,
+		TeamsContentConfig.class,
+		ThymeleafEngineConfig.class,
+		AdaptiveCardConverterConfig.class,
+		ThymeleafConverterConfig.class,
+		TeamsConversationsConfig.class
+})
 @Profile("teams")
 public class TeamsWorkflowConfig implements InitializingBean {
 		
@@ -247,8 +247,7 @@ public class TeamsWorkflowConfig implements InitializingBean {
 		return new InRoomAddressingChecker(() -> {
 			TurnContext tc = CurrentTurnContext.CURRENT_CONTEXT.get();
 			ChannelAccount recipient = tc.getActivity().getRecipient();
-			User u = conv.getUser(recipient);	
-			return u;
+			return conv.getUser(recipient);
 		}, true);
 	}
 	

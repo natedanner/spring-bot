@@ -1,5 +1,15 @@
 package org.finos.springbot.teams.templating.thymeleaf;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.nio.charset.Charset;
+import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
+import java.util.Map;
+import java.util.stream.Collectors;
+import java.util.stream.IntStream;
+
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
@@ -19,21 +29,12 @@ import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.templating.Mode;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.util.StreamUtils;
 
-import java.io.File;
-import java.io.FileOutputStream;
-import java.io.IOException;
-import java.nio.charset.Charset;
-import java.nio.charset.StandardCharsets;
-import java.util.Arrays;
-import java.util.Map;
-import java.util.stream.Collectors;
-import java.util.stream.IntStream;
-
-@SpringBootTest(classes = { 
+@SpringBootTest(classes = {
 		ThymeleafConverterConfig.class
 })
 public class TeamsThymeleafTemplatingTest extends AbstractTemplatingTest {
@@ -80,7 +81,7 @@ public class TeamsThymeleafTemplatingTest extends AbstractTemplatingTest {
 	    	// populate with at least one button
 	    	Map<String, Object> data = workResponse.getData();
 	    	ButtonList bl = (ButtonList) data.get(ButtonList.KEY);
-	    	if ((bl == null) || (bl.getContents().size() == 0)) {
+	    	if ((bl == null) || (bl.getContents().isEmpty())) {
 	    		data.put(ButtonList.KEY, new ButtonList(
 	    				Arrays.asList(new Button("test", Button.Type.ACTION, "Submit"))));
 	    	}

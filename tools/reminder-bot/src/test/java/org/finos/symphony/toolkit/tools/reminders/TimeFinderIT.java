@@ -9,6 +9,7 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Optional;
 
+import edu.stanford.nlp.pipeline.StanfordCoreNLP;
 import org.finos.springbot.symphony.content.SymphonyUser;
 import org.finos.springbot.tool.reminders.Reminder;
 import org.finos.springbot.tool.reminders.ReminderList;
@@ -34,9 +35,8 @@ import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.Mockito;
 import org.mockito.junit.jupiter.MockitoExtension;
-import org.springframework.util.ErrorHandler;
 
-import edu.stanford.nlp.pipeline.StanfordCoreNLP;
+import org.springframework.util.ErrorHandler;
 
 @ExtendWith(MockitoExtension.class)
 public class TimeFinderIT {
@@ -112,8 +112,7 @@ public class TimeFinderIT {
 		rl.setTimeZone(ZoneId.of("Asia/Calcutta"));
 
 		rl.setReminders(reminders);
-		Optional<ReminderList> rrl = Optional.of(rl);
-		return rrl;
+		return Optional.of(rl);
 	}
 
 	private User getUser() {
@@ -122,7 +121,7 @@ public class TimeFinderIT {
 	}
 
 	private Message getMessage() {
-		Message m = new Message() {
+		return new Message() {
 			@Override
 			public List<Content> getContents() {
 				return null;
@@ -138,11 +137,10 @@ public class TimeFinderIT {
 				return "check at 9:30 pm";
 			}
 		};
-		return m;
 	}
 
 	private Addressable getAddressable() {
-		Addressable a = new Addressable() {
+		return new Addressable() {
 
 			@Override
 			public String getKey() {
@@ -151,7 +149,6 @@ public class TimeFinderIT {
 
 		
 		};
-		return a;
 
 	}
 

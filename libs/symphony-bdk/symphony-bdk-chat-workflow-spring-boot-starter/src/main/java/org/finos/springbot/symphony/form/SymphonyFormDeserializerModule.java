@@ -2,10 +2,6 @@ package org.finos.springbot.symphony.form;
 
 import java.io.IOException;
 
-import org.finos.springbot.workflow.content.Chat;
-import org.finos.springbot.workflow.content.User;
-import org.finos.springbot.workflow.conversations.AllConversations;
-
 import com.fasterxml.jackson.core.JsonParser;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.core.TreeNode;
@@ -20,6 +16,9 @@ import com.fasterxml.jackson.databind.Module;
 import com.fasterxml.jackson.databind.deser.Deserializers;
 import com.fasterxml.jackson.databind.node.LongNode;
 import com.fasterxml.jackson.databind.node.TextNode;
+import org.finos.springbot.workflow.content.Chat;
+import org.finos.springbot.workflow.content.User;
+import org.finos.springbot.workflow.conversations.AllConversations;
 
 /**
  * Handles conversion of symphony elements' user picker back to User objects.
@@ -45,7 +44,7 @@ public class SymphonyFormDeserializerModule extends Module {
 		return VERSION;
 	}
 	
-	private AllConversations ac;
+	private final AllConversations ac;
 		
 	public SymphonyFormDeserializerModule(AllConversations ac) {
 		this.ac = ac;
@@ -69,13 +68,13 @@ public class SymphonyFormDeserializerModule extends Module {
 							TreeNode tn = p.readValueAsTree();
 							if (tn.isArray() && (tn.size() > 0)) {
 								long ul = ((LongNode) tn.get(0)).asLong();
-								return ac.getUserById(""+ul);
+								return ac.getUserById(String.valueOf(ul));
 							}else if (tn instanceof LongNode) {
 								long ul = ((LongNode) tn).asLong();
-								return ac.getUserById(""+ul);
+								return ac.getUserById(String.valueOf(ul));
 							}else if (tn instanceof TextNode) {
 								long ul = ((TextNode)tn).asLong();
-								return ac.getUserById(""+ul);
+								return ac.getUserById(String.valueOf(ul));
 							} else {
 								return null;
 							}

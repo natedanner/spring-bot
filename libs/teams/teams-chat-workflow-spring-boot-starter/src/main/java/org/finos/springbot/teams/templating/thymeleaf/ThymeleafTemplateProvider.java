@@ -8,6 +8,9 @@ import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.microsoft.bot.schema.ChannelAccount;
+import com.microsoft.bot.schema.Entity;
+import com.microsoft.bot.schema.Mention;
 import org.finos.springbot.teams.response.templating.MarkupAndEntities;
 import org.finos.springbot.teams.templating.MatcherUtil;
 import org.finos.springbot.workflow.form.ButtonList;
@@ -15,17 +18,14 @@ import org.finos.springbot.workflow.response.Response;
 import org.finos.springbot.workflow.response.WorkResponse;
 import org.finos.springbot.workflow.response.templating.AbstractResourceTemplateProvider;
 import org.finos.springbot.workflow.templating.Mode;
-import org.springframework.core.io.ResourceLoader;
-import org.springframework.util.StreamUtils;
 import org.thymeleaf.TemplateSpec;
 import org.thymeleaf.context.Context;
 import org.thymeleaf.spring6.SpringTemplateEngine;
 import org.thymeleaf.templatemode.TemplateMode;
 import org.thymeleaf.templateresolver.StringTemplateResolver;
 
-import com.microsoft.bot.schema.ChannelAccount;
-import com.microsoft.bot.schema.Entity;
-import com.microsoft.bot.schema.Mention;
+import org.springframework.core.io.ResourceLoader;
+import org.springframework.util.StreamUtils;
 
 public class ThymeleafTemplateProvider extends AbstractResourceTemplateProvider<MarkupAndEntities, String, WorkResponse> {
 
@@ -59,14 +59,13 @@ public class ThymeleafTemplateProvider extends AbstractResourceTemplateProvider<
 		}
 		
 		String defaultTemplate = getTemplateForName(getDefaultTemplateName());
-		String replacedText = defaultTemplate.replace("<!-- Message Content -->", insert);
-		return replacedText;
+		return defaultTemplate.replace("<!-- Message Content -->", insert);
 	}
 	
 	public static boolean needsButtons(Response r) {
 		if (r instanceof WorkResponse) {
 			ButtonList bl = (ButtonList) ((WorkResponse) r).getData().get(ButtonList.KEY);
-			return (bl != null) && (bl.getContents().size() > 0);
+			return (bl != null) && (!bl.getContents().isEmpty());
 		} else {
 			return false;
 		}
@@ -74,8 +73,7 @@ public class ThymeleafTemplateProvider extends AbstractResourceTemplateProvider<
 
 	@Override
 	protected String deserializeTemplate(InputStream is) throws IOException {
-		String template = StreamUtils.copyToString(is, StandardCharsets.UTF_8);
-		return template;
+		return StreamUtils.copyToString(is, StandardCharsets.UTF_8);
 	}
 
 	public static final Pattern ENTITY_FINDER = Pattern.compile("\\<at\\ key=\\\"(.*?)\"\\>(.*?)<\\/at\\>");
@@ -91,7 +89,7 @@ public class ThymeleafTemplateProvider extends AbstractResourceTemplateProvider<
 		
 		// figure out the entities.
 		Matcher m = ENTITY_FINDER.matcher(done);
-		List<Entity> entities = new ArrayList<Entity>();
+		List<Entity> entities = new ArrayList<>();
 		
 		done = MatcherUtil.replaceAll(done, m, x -> {
 			String copy = "<at>"+x.group(2)+"</at>";

@@ -18,10 +18,10 @@ import com.microsoft.bot.connector.authentication.CertificateAppCredentialsOptio
 
 public class SpringBotMicrosoftAppCredentials implements SpringBotAppCredentials {
 
-	private String tenantId = null;
-	private String clientId = null;
-	private ClientCertificateCredential credential = null;
-	private CertificateAppCredentials appCredentials = null;
+	private final String tenantId;
+	private final String clientId;
+	private ClientCertificateCredential credential;
+	private CertificateAppCredentials appCredentials;
 
 	public SpringBotMicrosoftAppCredentials(String tenantId, String clientId, String certificate,
 			String certificatePassword) {
@@ -31,7 +31,7 @@ public class SpringBotMicrosoftAppCredentials implements SpringBotAppCredentials
 		try {
 
 			// Check for file extension and illegal path characters
-			boolean isFilePath = (certificate != null && (certificate.endsWith(".p12")));
+			boolean isFilePath = certificate != null && (certificate.endsWith(".p12"));
 
 			if (certificate != null) {
 				if (!isFilePath) {
@@ -84,11 +84,9 @@ public class SpringBotMicrosoftAppCredentials implements SpringBotAppCredentials
 	@Override
     public String getToken() {
 		
-        String token = credential.getTokenSync(
+        return credential.getTokenSync(
                 new TokenRequestContext().addScopes("https://api.botframework.com/.default")
         ).getToken();
-        
-        return token;
         
     }
 	

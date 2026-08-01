@@ -1,21 +1,21 @@
 package org.finos.springbot.testing;
 
+import io.micrometer.core.annotation.Counted;
+import io.micrometer.core.instrument.Counter;
+import io.micrometer.core.instrument.MeterRegistry;
+import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
 import org.finos.springbot.MeterRegistryConfig;
 import org.finos.springbot.testing.content.TestRoom;
 import org.finos.springbot.workflow.content.Chat;
 import org.finos.springbot.workflow.content.User;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
 
-import io.micrometer.core.annotation.Counted;
-import io.micrometer.core.instrument.Counter;
-import io.micrometer.core.instrument.MeterRegistry;
-import io.micrometer.core.instrument.simple.SimpleMeterRegistry;
+import org.springframework.aop.aspectj.annotation.AspectJProxyFactory;
 
 public class MeterRegistryConfigTest {
 
-	private MeterRegistryConfig meterRegistryConfig = new MeterRegistryConfig();
+	private final MeterRegistryConfig meterRegistryConfig = new MeterRegistryConfig();
 	private final MeterRegistry meterRegistry = new SimpleMeterRegistry();
 	private final CountedService countedService = getAdvisedService(new CountedService());
 

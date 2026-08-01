@@ -8,6 +8,7 @@ import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.form.ButtonList;
 import org.finos.springbot.workflow.form.ErrorMap;
+
 import org.springframework.util.StringUtils;
 import org.springframework.validation.Errors;
 
@@ -77,7 +78,7 @@ public class WorkResponse extends DataResponse {
 		String templateName = t == null ? null : (m == WorkMode.EDIT ? t.edit() : t.view());
 		
 		if (!StringUtils.hasText(templateName)) {
-			return (m == WorkMode.EDIT) ? DEFAULT_FORM_TEMPLATE_EDIT : DEFAULT_FORM_TEMPLATE_VIEW;
+			return m == WorkMode.EDIT ? DEFAULT_FORM_TEMPLATE_EDIT : DEFAULT_FORM_TEMPLATE_VIEW;
 		} else {
 			return templateName;
 		}

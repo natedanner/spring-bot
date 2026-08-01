@@ -4,6 +4,7 @@ import java.util.function.BiFunction;
 
 import org.finos.springbot.workflow.content.Content;
 import org.finos.springbot.workflow.response.MessageResponse;
+
 import org.springframework.core.io.ResourceLoader;
 
 public class SimpleMarkupTemplateProvider extends AbstractMarkupTemplateProvider<Markup> {

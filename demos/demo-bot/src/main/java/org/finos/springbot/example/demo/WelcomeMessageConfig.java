@@ -2,6 +2,7 @@ package org.finos.springbot.example.demo;
 
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.finos.springbot.workflow.welcome.RoomWelcomeEventConsumer;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;

@@ -3,6 +3,9 @@ package org.finos.springbot.teams.content.serialization;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.microsoft.bot.schema.Entity;
 import org.finos.springbot.teams.content.TeamsAddressable;
 import org.finos.springbot.teams.content.TeamsChannel;
 import org.finos.springbot.teams.content.TeamsContent;
@@ -20,11 +23,8 @@ import org.jsoup.nodes.Element;
 import org.jsoup.nodes.Node;
 import org.jsoup.nodes.TextNode;
 import org.jsoup.select.NodeVisitor;
-import org.springframework.context.ApplicationContext;
 
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.microsoft.bot.schema.Entity;
+import org.springframework.context.ApplicationContext;
 
 
 /**
@@ -36,7 +36,7 @@ import com.microsoft.bot.schema.Entity;
  */
 public class TeamsHTMLParser extends AbstractContentParser<String, ParseContext> {
 	
-	private ApplicationContext ctx;
+	private final ApplicationContext ctx;
 	private TeamsConversations tc;
 	
 	public TeamsHTMLParser(ApplicationContext ctx) {
@@ -122,7 +122,7 @@ public class TeamsHTMLParser extends AbstractContentParser<String, ParseContext>
 		
 		d.traverse(new NodeVisitor() {
 			
-			Frame<?> top = null;
+			Frame<?> top;
 			
 			
 			@Override

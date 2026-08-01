@@ -2,6 +2,13 @@ package org.finos.springbot.teams.handlers;
 
 import java.util.concurrent.CompletableFuture;
 
+import com.microsoft.bot.connector.rest.ErrorResponseException;
+import com.microsoft.bot.schema.Activity;
+import com.microsoft.bot.schema.ResourceResponse;
+import okhttp3.MediaType;
+import okhttp3.Protocol;
+import okhttp3.Request;
+import okhttp3.ResponseBody;
 import org.finos.springbot.teams.MockTeamsConfiguration;
 import org.finos.springbot.teams.TeamsWorkflowConfig;
 import org.finos.springbot.teams.content.TeamsUser;
@@ -15,6 +22,8 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
+import retrofit2.Response;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.http.HttpStatus;
@@ -22,18 +31,7 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
-import com.microsoft.bot.connector.rest.ErrorResponseException;
-import com.microsoft.bot.schema.Activity;
-import com.microsoft.bot.schema.ResourceResponse;
-
-import okhttp3.MediaType;
-import okhttp3.Protocol;
-import okhttp3.Request;
-import okhttp3.ResponseBody;
-
-import retrofit2.Response;
-
-@SpringBootTest(classes = { MockTeamsConfiguration.class, TeamsWorkflowConfig.class, DataHandlerConfig.class })
+@SpringBootTest(classes = {MockTeamsConfiguration.class, TeamsWorkflowConfig.class, DataHandlerConfig.class})
 @ActiveProfiles("teams")
 @ExtendWith(SpringExtension.class)
 public class TeamsResponseHandlerTest {

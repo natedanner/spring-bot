@@ -6,6 +6,7 @@ import java.io.InputStream;
 import org.finos.springbot.workflow.response.DataResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
 import org.springframework.util.StringUtils;
@@ -19,7 +20,7 @@ public abstract class AbstractResourceTemplateProvider<T, F, V extends DataRespo
 	protected final String defaultTemplateName;
 	protected final ResourceLoader rl;
 
-	public AbstractResourceTemplateProvider(String templatePrefix, String templateSuffix, String defaultTemplateName, ResourceLoader rl) {
+	protected AbstractResourceTemplateProvider(String templatePrefix, String templateSuffix, String defaultTemplateName, ResourceLoader rl) {
 		super();
 		this.templatePrefix = templatePrefix;
 		this.templateSuffix = templateSuffix;
@@ -38,9 +39,7 @@ public abstract class AbstractResourceTemplateProvider<T, F, V extends DataRespo
 			LOG.info("Template: \n"+template);
 		}
 		
-		T out = applyTemplate(template, t);
-		
-		return out;
+		return applyTemplate(template, t);
 	}
 
 	protected abstract T applyTemplate(F template, V t);

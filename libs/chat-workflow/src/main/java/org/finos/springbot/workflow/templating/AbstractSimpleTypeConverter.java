@@ -11,7 +11,7 @@ import java.lang.reflect.Type;
  */
 public abstract class AbstractSimpleTypeConverter<X> extends AbstractTypeConverter<X> implements SimpleTypeConverter<X> {
 
-	public AbstractSimpleTypeConverter(int priority, Rendering<X> r) {
+	protected AbstractSimpleTypeConverter(int priority, Rendering<X> r) {
 		super(priority, r);
 	}
 

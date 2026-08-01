@@ -2,12 +2,11 @@ package org.finos.springbot.tests.form;
 
 import java.util.Map;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.finos.springbot.tests.form.Primitives.Meal;
 import org.finos.springbot.workflow.form.FormConverter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 public abstract class AbstractFormConverterTest {
 	

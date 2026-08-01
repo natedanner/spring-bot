@@ -8,6 +8,13 @@ import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
+import com.fasterxml.jackson.annotation.JsonInclude.Include;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.SerializationFeature;
+import com.fasterxml.jackson.databind.node.ObjectNode;
+import com.fasterxml.jackson.databind.node.TextNode;
+import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
 import org.finos.springbot.teams.handlers.TeamsResponseHandler;
 import org.finos.springbot.teams.templating.MatcherUtil;
 import org.finos.springbot.workflow.annotations.WorkMode;
@@ -18,15 +25,8 @@ import org.finos.springbot.workflow.templating.Mode;
 import org.finos.springbot.workflow.templating.WorkTemplater;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.core.io.ResourceLoader;
 
-import com.fasterxml.jackson.annotation.JsonInclude.Include;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.SerializationFeature;
-import com.fasterxml.jackson.databind.node.ObjectNode;
-import com.fasterxml.jackson.databind.node.TextNode;
-import com.fasterxml.jackson.datatype.jsr310.JavaTimeModule;
+import org.springframework.core.io.ResourceLoader;
 
 public class AdaptiveCardTemplateProvider extends AbstractResourceTemplateProvider<JsonNode, JsonNode, WorkResponse> {
 
@@ -95,7 +95,7 @@ public class AdaptiveCardTemplateProvider extends AbstractResourceTemplateProvid
 	protected boolean needsButtons(WorkResponse r) {
 		Map<String, Object> data = r.getData();
 		ButtonList bl = (ButtonList) data.get(ButtonList.KEY);
-		return ((bl != null) && (bl.getContents().size() > 0));
+		return (bl != null) && (!bl.getContents().isEmpty());
 	}
 
 	@Override
@@ -119,7 +119,7 @@ public class AdaptiveCardTemplateProvider extends AbstractResourceTemplateProvid
 
 			String tv = js.singleThreadedEvalLoop(dataStr, templateStr);
 			JsonNode combined = om.readTree(tv);
-			handleFormFieldNames(new HashMap<String, Integer>(), combined, null, null);
+			handleFormFieldNames(new HashMap<>(), combined, null, null);
 			
 			System.out.println("COMBINED: \n"+ om.writerWithDefaultPrettyPrinter().writeValueAsString(combined));
 			return combined;
@@ -149,7 +149,7 @@ public class AdaptiveCardTemplateProvider extends AbstractResourceTemplateProvid
 				handleFormFieldNames(indexes, jsonNode, null, null);
 			}
 		} else if (n.isObject()) {
-			ObjectNode on = ((ObjectNode) n);
+			ObjectNode on = (ObjectNode) n;
 			
 			for (Iterator<String> iterator = on.fieldNames(); iterator.hasNext();) {
 				String field = iterator.next();

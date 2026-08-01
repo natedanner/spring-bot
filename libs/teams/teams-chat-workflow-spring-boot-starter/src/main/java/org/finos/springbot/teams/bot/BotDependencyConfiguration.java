@@ -3,8 +3,6 @@ package org.finos.springbot.teams.bot;
 
 import java.util.concurrent.ExecutorService;
 
-import org.springframework.context.annotation.Bean;
-
 import com.microsoft.bot.builder.ConversationState;
 import com.microsoft.bot.builder.MemoryStorage;
 import com.microsoft.bot.builder.Storage;
@@ -20,26 +18,28 @@ import com.microsoft.bot.integration.Configuration;
 import com.microsoft.bot.integration.ConfigurationChannelProvider;
 import com.microsoft.bot.integration.ConfigurationCredentialProvider;
 
+import org.springframework.context.annotation.Bean;
+
 /**
-* <p>
-* This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
-* As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
-* </p>
-* 
-* <p>
-* This provides the default dependency creation for a Bot application.
-*</p>
-* <p>
-* This class should be subclassed by a class with the
-* {@link org.springframework.context.annotation.Configuration} annotation (or
-* SpringBootApplication annotation).
-* </p>
-*
-* <p>
-* The Bot should be annotated with @Component, possibly including @AutoWired to
-* indicate which constructor to use.
-* </p>
-*/
+ * <p>
+ * This class is part of <code>com.microsoft.bot:bot-integration-spring</code>
+ * As Microsoft sdk does't support the spring-boot:3x, so we have copied the class and made change that are compatible with spring-boot:3x
+ * </p>
+ * 
+ * <p>
+ * This provides the default dependency creation for a Bot application.
+ *</p>
+ * <p>
+ * This class should be subclassed by a class with the
+ * {@link org.springframework.context.annotation.Configuration} annotation (or
+ * SpringBootApplication annotation).
+ * </p>
+ *
+ * <p>
+ * The Bot should be annotated with @Component, possibly including @AutoWired to
+ * indicate which constructor to use.
+ * </p>
+ */
 public abstract class BotDependencyConfiguration {
  /**
   * Returns an ExecutorService.

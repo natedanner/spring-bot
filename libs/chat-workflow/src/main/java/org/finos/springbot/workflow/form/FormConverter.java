@@ -1,15 +1,10 @@
 package org.finos.springbot.workflow.form;
 
-import java.util.ArrayList;
-import java.util.HashMap;
-import java.util.LinkedHashMap;
-import java.util.List;
-import java.util.Map;
-
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
+import java.util.*;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 /**
  * Converts a form into an object.
@@ -34,7 +29,7 @@ public class FormConverter {
 	public Object convert(Map<String, Object> formValues, String type) throws ClassNotFoundException {
 		Object out = new HashMap<>();
 		for (String key : formValues.keySet()) {
-			if (!key.equals("action")) {
+			if (!"action".equals(key)) {
 				Object object = formValues.get(key);
 				if (key.endsWith(".")) {
 					key = key.substring(0,key.length()-1);
@@ -84,8 +79,7 @@ public class FormConverter {
 
 	private Integer safeParseInt(String part) {
 		try {
-			Integer i = Integer.parseInt(part);
-			return i;
+			return Integer.parseInt(part);
 		} catch (NumberFormatException e) {
 			return null;
 

@@ -14,6 +14,7 @@ import org.finos.springbot.workflow.content.Addressable;
 import org.finos.springbot.workflow.content.Chat;
 import org.finos.springbot.workflow.content.User;
 import org.finos.springbot.workflow.conversations.AllConversations;
+
 import org.springframework.aop.support.AopUtils;
 import org.springframework.beans.factory.BeanFactoryUtils;
 import org.springframework.beans.factory.InitializingBean;
@@ -26,12 +27,12 @@ import org.springframework.util.ClassUtils;
 
 public abstract class AbstractSpringComponentHandlerMapping<T> extends ApplicationObjectSupport implements ChatHandlerMapping<T>, InitializingBean {
 
-	private boolean detectHandlerMethodsInAncestorContexts = false;
+	private boolean detectHandlerMethodsInAncestorContexts;
 	
 	protected MappingRegistry mappingRegistry = new MappingRegistry();
 	protected AllConversations conversations;
 	
-	public AbstractSpringComponentHandlerMapping(AllConversations conversations) {
+	protected AbstractSpringComponentHandlerMapping(AllConversations conversations) {
 		super();
 		this.conversations = conversations;
 	}
@@ -81,9 +82,9 @@ public abstract class AbstractSpringComponentHandlerMapping<T> extends Applicati
 	 * @see BeanFactoryUtils#beanNamesForTypeIncludingAncestors
 	 */
 	protected String[] getCandidateBeanNames() {
-		return (this.detectHandlerMethodsInAncestorContexts ?
+		return this.detectHandlerMethodsInAncestorContexts ?
 				BeanFactoryUtils.beanNamesForTypeIncludingAncestors(obtainApplicationContext(), Object.class) :
-				obtainApplicationContext().getBeanNamesForType(Object.class));
+				obtainApplicationContext().getBeanNamesForType(Object.class);
 	}
 	
 	/**
@@ -136,8 +137,8 @@ public abstract class AbstractSpringComponentHandlerMapping<T> extends Applicati
 	 * @see #getMappingForMethod
 	 */
 	protected void detectHandlerMethods(Object handler) {
-		Class<?> handlerType = (handler instanceof String ?
-				obtainApplicationContext().getType((String) handler) : handler.getClass());
+		Class<?> handlerType = handler instanceof String ?
+				obtainApplicationContext().getType((String) handler) : handler.getClass();
 
 		if (handlerType != null) {
 			Class<?> userType = ClassUtils.getUserClass(handlerType);
@@ -241,7 +242,7 @@ public abstract class AbstractSpringComponentHandlerMapping<T> extends Applicati
 
 		private void validateMethodMapping(ChatHandlerMethod handlerMethod, T mapping) {
 			ChatMapping<T> registration = this.registry.get(mapping);
-			ChatHandlerMethod existingHandlerMethod = (registration != null ? registration.getHandlerMethod() : null);
+			ChatHandlerMethod existingHandlerMethod = registration != null ? registration.getHandlerMethod() : null;
 			if (existingHandlerMethod != null && !existingHandlerMethod.equals(handlerMethod)) {
 				throw new IllegalStateException(
 						"Ambiguous mapping. Cannot map '" + handlerMethod.getBean() + "' method \n" +
@@ -271,7 +272,7 @@ public abstract class AbstractSpringComponentHandlerMapping<T> extends Applicati
 		
 		private final String name;
 
-		public MappingRegistration(
+		protected MappingRegistration(
 				T mapping, ChatHandlerMethod handlerMethod) {
 
 			Assert.notNull(mapping, "Mapping must not be null");

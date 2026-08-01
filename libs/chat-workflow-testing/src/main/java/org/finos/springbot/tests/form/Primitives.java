@@ -5,7 +5,7 @@ import org.finos.springbot.workflow.annotations.Work;
 @Work()
 public class Primitives {
 
-	enum Meal { BREAKFAST, LUNCH, DINNER };
+	enum Meal { BREAKFAST, LUNCH, DINNER }
 	
 	private String a;
 	private boolean b;

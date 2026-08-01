@@ -4,11 +4,7 @@ import java.util.List;
 
 import org.finos.springbot.workflow.annotations.WorkMode;
 import org.finos.springbot.workflow.response.WorkResponse;
-import org.finos.springbot.workflow.templating.AbstractTopLevelConverter;
-import org.finos.springbot.workflow.templating.Mode;
-import org.finos.springbot.workflow.templating.Rendering;
-import org.finos.springbot.workflow.templating.TypeConverter;
-import org.finos.springbot.workflow.templating.Variable;
+import org.finos.springbot.workflow.templating.*;
 
 /**
  * Takes a bean and converts it into a form with either an editable or display
@@ -35,14 +31,14 @@ public class FreemarkerWorkTemplater extends AbstractTopLevelConverter<String, W
 		sb.append("\n<#-- starting template -->");
 		
 		if (m == Mode.FORM) {
-			sb.append("\n<form id=\"" + c.getCanonicalName() + "\">");
+			sb.append("\n<form id=\"").append(c.getCanonicalName()).append("\">");
 		} 
 		
 		sb.append(apply(null, this, c, m==Mode.FORM, v, topLevelFieldOutput()));
 		
 		if (m == Mode.DISPLAY_WITH_BUTTONS) {
 			// the form is created here just to contain these buttons.
-			sb.append("\n<form id=\"" + JUST_BUTTONS_FORM + "\">");
+			sb.append("\n<form id=\"").append(JUST_BUTTONS_FORM).append("\">");
 			sb.append(handleButtons());
 			sb.append("\n</form>");
 		} else if (m == Mode.FORM) { 

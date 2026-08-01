@@ -8,6 +8,7 @@ import org.finos.springbot.workflow.actions.Action;
 import org.finos.springbot.workflow.java.converters.ResponseConverters;
 import org.finos.springbot.workflow.java.resolvers.WorkflowResolvers;
 import org.finos.springbot.workflow.java.resolvers.WorkflowResolversFactory;
+
 import org.springframework.core.MethodParameter;
 
 /**
@@ -18,10 +19,10 @@ import org.springframework.core.MethodParameter;
  */
 public abstract class AbstractHandlerExecutor implements ChatHandlerExecutor {
 	
-	private WorkflowResolversFactory wrf;
-	private ResponseConverters converters;
+	private final WorkflowResolversFactory wrf;
+	private final ResponseConverters converters;
 	
-	public AbstractHandlerExecutor(WorkflowResolversFactory wrf, ResponseConverters converters) {
+	protected AbstractHandlerExecutor(WorkflowResolversFactory wrf, ResponseConverters converters) {
 		super();
 		this.wrf = wrf;
 		this.converters = converters;

@@ -13,19 +13,19 @@ import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.Mockito;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
 
 import com.symphony.bdk.core.service.message.MessageService;
 import com.symphony.bdk.core.service.pagination.model.PaginationAttribute;
 import com.symphony.bdk.gen.api.model.MessageSearchQuery;
 import com.symphony.bdk.gen.api.model.V4Message;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 
-@SpringBootTest(classes = { 
-	SymphonyMockConfiguration.class, 
-	SymphonyWorkflowConfig.class,
+@SpringBootTest(classes = {
+		SymphonyMockConfiguration.class,
+		SymphonyWorkflowConfig.class,
 })
 @ActiveProfiles(value = "symphony")
 public class HistoryTest {

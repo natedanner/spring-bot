@@ -6,6 +6,9 @@ import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.symphony.SymphonyMockConfiguration;
 import org.finos.springbot.symphony.SymphonyWorkflowConfig;
@@ -29,15 +32,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.context.bean.override.mockito.MockitoBean;
-import org.springframework.util.StreamUtils;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.symphony.bdk.core.service.message.MessageService;
 import com.symphony.bdk.core.service.message.model.Attachment;
 import com.symphony.bdk.gen.api.model.StreamType;
@@ -48,11 +43,15 @@ import com.symphony.bdk.gen.api.model.V4Stream;
 import com.symphony.bdk.gen.api.model.V4SymphonyElementsAction;
 import com.symphony.bdk.gen.api.model.V4User;
 import com.symphony.bdk.spring.events.RealTimeEvent;
-
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.util.StreamUtils;
 
 
 @SpringBootTest(classes = {
-		SymphonyMockConfiguration.class, 
+		SymphonyMockConfiguration.class,
 		SymphonyWorkflowConfig.class
 })
 @ActiveProfiles(value = "symphony")
@@ -156,7 +155,7 @@ public class SymphonyHandlerMappingTest extends AbstractHandlerMappingTest {
 								.streamType(StreamType.TypeEnum.ROOM.getValue())
 								.streamId(CHAT_ID));
 		
-		RealTimeEvent<V4SymphonyElementsAction> event = new RealTimeEvent<V4SymphonyElementsAction>(initiator, action);
+		RealTimeEvent<V4SymphonyElementsAction> event = new RealTimeEvent<>(initiator, action);
 		
 		msg = ArgumentCaptor.forClass(com.symphony.bdk.core.service.message.model.Message.class);	
 		
@@ -205,9 +204,9 @@ public class SymphonyHandlerMappingTest extends AbstractHandlerMappingTest {
 
 			} else if("Display this help page".equalsIgnoreCase(desc)) { //help test
 				Assertions.assertTrue(commandNode.get("button").asBoolean());
-				Assertions.assertTrue(commandNode.get("type").asText()
-						.equalsIgnoreCase("org.finos.springbot.workflow.help.commandDescription")
-						&& commandNode.get("version").asText().equalsIgnoreCase("1.0"));
+				Assertions.assertTrue("org.finos.springbot.workflow.help.commandDescription"
+						.equalsIgnoreCase(commandNode.get("type").asText())
+						&& "1.0".equalsIgnoreCase(commandNode.get("version").asText()));
 			}
 		}
 

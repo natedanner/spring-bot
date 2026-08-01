@@ -2,10 +2,9 @@ package org.finos.springbot.teams.content;
 
 import java.util.Objects;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import org.finos.springbot.workflow.annotations.Work;
 import org.finos.springbot.workflow.content.Chat;
-
-import com.fasterxml.jackson.annotation.JsonIgnore;
 
 /**
  * A Conversation happens inside a channel.

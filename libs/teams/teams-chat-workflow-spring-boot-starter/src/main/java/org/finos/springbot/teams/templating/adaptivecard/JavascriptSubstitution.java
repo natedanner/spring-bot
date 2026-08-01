@@ -2,12 +2,12 @@ package org.finos.springbot.teams.templating.adaptivecard;
 
 import java.io.IOException;
 
+import com.google.common.base.Charsets;
 import org.graalvm.polyglot.Context;
 import org.graalvm.polyglot.HostAccess;
 import org.graalvm.polyglot.Value;
-import org.springframework.util.StreamUtils;
 
-import com.google.common.base.Charsets;
+import org.springframework.util.StreamUtils;
 
 public class JavascriptSubstitution {
 
@@ -36,8 +36,7 @@ public class JavascriptSubstitution {
 	}
 
 	private Value load(String f) throws IOException {
-		Value out = ctx.eval("js", StreamUtils.copyToString(AdaptiveCardTemplateProvider.class.getResourceAsStream(f), Charsets.UTF_8));
-		return out;
+		return ctx.eval("js", StreamUtils.copyToString(AdaptiveCardTemplateProvider.class.getResourceAsStream(f), Charsets.UTF_8));
 	}
 
 }

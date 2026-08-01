@@ -1,14 +1,16 @@
 package org.finos.springbot.symphony.json;
 
-import java.io.BufferedReader;
-import java.io.FileWriter;
-import java.io.IOException;
-import java.io.InputStream;
-import java.io.InputStreamReader;
+import java.io.*;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.stream.Collectors;
 
+import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
+import com.fasterxml.jackson.annotation.PropertyAccessor;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.JsonMappingException;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.SerializationFeature;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.entityjson.VersionSpace;
 import org.finos.springbot.symphony.data.SymphonyDataHandlerCofig;
@@ -17,16 +19,8 @@ import org.finos.springbot.workflow.data.EntityJsonConverter;
 import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.context.SpringBootTest;
 import org.symphonyoss.fin.Security;
 
-import com.fasterxml.jackson.annotation.JsonAutoDetect.Visibility;
-import com.fasterxml.jackson.annotation.PropertyAccessor;
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonMappingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.SerializationFeature;
 import com.symphony.integration.Icon;
 import com.symphony.integration.User;
 import com.symphony.integration.jira.Issue;
@@ -37,8 +31,10 @@ import com.symphony.integration.jira.event.Created;
 import com.symphony.integration.jira.event.V2Created;
 import com.symphony.integration.jira.event.v2.State;
 import com.symphony.user.Mention;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
 
-@SpringBootTest(classes = { 
+@SpringBootTest(classes = {
 		SymphonyDataHandlerCofig.class, 
 })
 public class TestSerialization {
@@ -89,13 +85,13 @@ public class TestSerialization {
 	public void testClassWithArray() throws Exception {
 		ClassWithArray cwe = new ClassWithArray();
 		
-		ArrayList<SubClass> vals1 = new ArrayList<SubClass>();
+		ArrayList<SubClass> vals1 = new ArrayList<>();
 		vals1.add(new SubClass("la1", "lb1"));
 		vals1.add(new SubClass("la2", "lb2"));
 		vals1.add(new SubClass("la3", "lb3"));
 		cwe.setL(vals1);
 		
-		ArrayList<SubClass> vals2 = new ArrayList<SubClass>();
+		ArrayList<SubClass> vals2 = new ArrayList<>();
 		vals2.add(new SubClass("ma1", "mb1"));
 		vals2.add(new SubClass("ma2", "mb2"));
 		vals2.add(new SubClass("ma3", "mb3"));
@@ -210,8 +206,7 @@ public class TestSerialization {
 	
 	private String getExpected(String name) {
 		InputStream io = getClass().getResourceAsStream(name+".json");
-		String result = new BufferedReader(new InputStreamReader(io))
+		return new BufferedReader(new InputStreamReader(io))
 				  .lines().collect(Collectors.joining("\n"));
-		return result;
 	}
 }

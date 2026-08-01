@@ -1,10 +1,6 @@
 package org.finos.springbot.workflow.java.mapping;
 
-import java.util.ArrayList;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Map;
-import java.util.Optional;
+import java.util.*;
 
 import org.finos.springbot.workflow.annotations.ChatVariable;
 import org.finos.springbot.workflow.content.Content;
@@ -17,7 +13,7 @@ public class MessageMatcher {
 	private static final Logger LOG = LoggerFactory.getLogger(MessageMatcher.class);
 
 	
-	private Content pattern;
+	private final Content pattern;
 	
 	public MessageMatcher(Content pattern) {
 		this.pattern = pattern;
@@ -92,9 +88,9 @@ public class MessageMatcher {
 			case LIST:
 				return true;
 			case OPTIONAL:
-				return true;
-			default: 
+				return true; 
 			case ONE:
+			default:
 				return false;
 			}
 			
@@ -109,9 +105,9 @@ public class MessageMatcher {
 			case LIST:
 				return true;
 			case OPTIONAL:
-				return false;
-			default: 
+				return false; 
 			case ONE:
+			default:
 				return false;
 			}
 			

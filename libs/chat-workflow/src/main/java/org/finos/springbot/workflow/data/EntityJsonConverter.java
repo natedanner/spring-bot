@@ -2,14 +2,13 @@ package org.finos.springbot.workflow.data;
 
 import java.util.List;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import org.finos.springbot.entityjson.EntityJson;
 import org.finos.springbot.entityjson.EntityJsonTypeResolverBuilder;
 import org.finos.springbot.entityjson.VersionSpace;
 import org.finos.springbot.workflow.response.DataResponse;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-
-import com.fasterxml.jackson.databind.ObjectMapper;
 
 /**
  * Provides a {@link DataHandler} implementation, where the contents are 
@@ -57,8 +56,7 @@ public class EntityJsonConverter implements DataHandler {
 		} catch (ClassNotFoundException e1) {
 			throw new UnsupportedOperationException("Couldn't get class: " + formId);
 		}
-		Object updated = om.convertValue(json, c);
-		return updated;
+		return om.convertValue(json, c);
 	}
 
 	public ObjectMapper getObjectMapper() {

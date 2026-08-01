@@ -3,15 +3,15 @@ package org.finos.springbot.teams.content.serialization;
 import java.util.Map;
 import java.util.function.BiFunction;
 
+import com.microsoft.bot.schema.ChannelAccount;
+import com.microsoft.bot.schema.Entity;
+import com.microsoft.bot.schema.Mention;
 import org.finos.springbot.teams.content.TeamsMention;
 import org.finos.springbot.teams.response.templating.MarkupAndEntities;
 import org.finos.springbot.workflow.content.Content;
 import org.finos.springbot.workflow.content.serialization.MarkupWriter;
-import org.springframework.web.util.HtmlUtils;
 
-import com.microsoft.bot.schema.ChannelAccount;
-import com.microsoft.bot.schema.Entity;
-import com.microsoft.bot.schema.Mention;
+import org.springframework.web.util.HtmlUtils;
 
 public class TeamsMarkupWriter extends MarkupWriter<MarkupAndEntities> {
 

@@ -4,11 +4,11 @@ import org.symphonyoss.TaxonomyElement;
 
 public abstract class SecId extends TaxonomyElement {
 
-	public SecId() {
+	protected SecId() {
 		super();
 	}
 
-	public SecId(String value) {
+	protected SecId(String value) {
 		super(value);
 	}
 

@@ -5,6 +5,7 @@ import org.finos.springbot.workflow.response.ErrorResponse;
 import org.finos.springbot.workflow.response.handlers.ResponseHandlers;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+
 import org.springframework.util.ErrorHandler;
 
 public class ChatWorkflowErrorHandler implements ErrorHandler {
